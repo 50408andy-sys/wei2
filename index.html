@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>巨星擂台賽｜《音樂家與職籃巨星》大螢幕 8 組前測</title>
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 載入繁體中文與高辨識數字字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            display: ['"Montserrat"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            arena: {
+              950: '#060B19',
+              900: '#0B132B',
+              800: '#132043',
+              700: '#1D3163',
+            },
+            gold: {
+              300: '#FEF08A',
+              400: '#FACC15',
+              500: '#D4AF37',
+              600: '#B48A1E',
+            },
+            electric: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+            },
+            court: {
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              red: '#EF4444',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #060B19;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: #F8FAFC;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* 金色音樂廳聚光燈 × 職籃大巨蛋競技背景 */
+    .stadium-bg {
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(250, 204, 21, 0.20) 0%, transparent 46%),
+        radial-gradient(ellipse at 82% 0%, rgba(14, 165, 233, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 50% 95%, rgba(234, 88, 12, 0.16) 0%, transparent 48%),
+        linear-gradient(180deg, #091128 0%, #060B19 100%);
+      position: relative;
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FEF9C3 0%, #FACC15 42%, #D4AF37 75%, #FDE047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stage-panel {
+      background: linear-gradient(165deg, rgba(19, 32, 67, 0.88) 0%, rgba(9, 17, 40, 0.95) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    /* 競技按鈕微動效 */
+    .btn-pro {
+      transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), filter 0.13s ease, box-shadow 0.15s ease;
+    }
+    .btn-pro:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+    .btn-pro:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* 盤面 200 分卡片 */
+    .board-tile {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(25, 43, 92, 0.95) 0%, rgba(11, 20, 48, 0.98) 100%);
+      border: 2px solid rgba(250, 204, 21, 0.42);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(254, 240, 138, 0.22);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .board-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 22%, rgba(254, 240, 138, 0.16) 50%, transparent 78%);
+      transform: translateX(-110%);
+      transition: transform 0.5s ease;
+    }
+    .board-tile:hover:not(.tile-done)::after {
+      transform: translateX(110%);
+    }
+    .board-tile:hover:not(.tile-done) {
+      transform: translateY(-3px) scale(1.025);
+      border-color: #FEF08A;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.32), 0 0 18px rgba(250, 204, 21, 0.42);
+    }
+    .board-tile.tile-done {
+      background: rgba(9, 16, 36, 0.58);
+      border-color: rgba(148, 163, 184, 0.2);
+      box-shadow: none;
+    }
+
+    /* 領先戰隊金光呼吸 */
+    @keyframes leaderGlow {
+      0%, 100% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.35), inset 0 0 10px rgba(250, 204, 21, 0.12); }
+      50% { box-shadow: 0 0 24px rgba(250, 204, 21, 0.72), inset 0 0 14px rgba(250, 204, 21, 0.22); }
+    }
+    .leader-card {
+      border-color: #FACC15 !important;
+      animation: leaderGlow 2.2s infinite ease-in-out;
+    }
+
+    /* 當前答題組聚光燈發光框 */
+    @keyframes spotlightPulse {
+      0%, 100% { box-shadow: 0 0 0 3px #38BDF8, 0 0 24px rgba(56, 189, 248, 0.75); }
+      50% { box-shadow: 0 0 0 4px #FEF08A, 0 0 34px rgba(250, 204, 21, 0.85); }
+    }
+    .spotlight-team {
+      animation: spotlightPulse 1.6s infinite ease-in-out;
+      transform: translateY(-2px);
+    }
+
+    /* 倒數最後 5 秒紅光警報 */
+    @keyframes urgentPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); transform: scale(1); }
+      50% { box-shadow: 0 0 30px 8px rgba(239, 68, 68, 0.9); transform: scale(1.06); }
+    }
+    .timer-urgent {
+      animation: urgentPulse 0.6s infinite ease-in-out;
+      border-color: #EF4444 !important;
+      background: rgba(127, 29, 29, 0.85) !important;
+    }
+
+    /* 命運盲盒開箱彈跳 */
+    @keyframes fatePop {
+      0% { opacity: 0; transform: scale(0.55) rotateY(75deg); }
+      65% { opacity: 1; transform: scale(1.06) rotateY(-8deg); }
+      100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+    }
+    .animate-fate {
+      animation: fatePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 答錯劇烈震動 */
+    @keyframes hardShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-11px); }
+      30% { transform: translateX(11px); }
+      45% { transform: translateX(-8px); }
+      60% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
+    }
+    .animate-hard-shake {
+      animation: hardShake 0.48s ease-in-out;
+    }
+
+    /* 碎盾防護罩格擋特效 */
+    @keyframes shieldBlock {
+      0% { opacity: 0; transform: scale(0.4); }
+      40% { opacity: 1; transform: scale(1.18); }
+      75% { opacity: 1; transform: scale(1.0) rotate(-6deg); }
+      100% { opacity: 0; transform: scale(1.35) rotate(8deg); }
+    }
+    .animate-shield-block {
+      animation: shieldBlock 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 輪盤高亮燈箱 */
+    .wheel-slot-active {
+      background: linear-gradient(135deg, #F97316 0%, #EF4444 100%) !important;
+      border-color: #FEF08A !important;
+      transform: scale(1.07);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.9);
+      color: #FFFFFF !important;
+    }
+
+    /* 音量與押注滑桿美化 */
+    input[type="range"].pro-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(29, 49, 99, 0.95);
+      outline: none;
+    }
+    input[type="range"].pro-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FEF08A, #F97316);
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(6, 11, 25, 0.85); }
+    ::-webkit-scrollbar-thumb { background: rgba(250, 204, 21, 0.45); border-radius: 999px; }
+  </style>
+</head>
+<body class="stadium-bg min-h-screen flex flex-col">
+
+  <!-- 背景裝飾 SVG（金色音樂廳五線譜 × 籃球場中場線） -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden opacity-15 z-0" aria-hidden="true">
+    <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 900">
+      <g stroke="#FACC15" stroke-width="1.3" fill="none">
+        <path d="M-40 160 Q 360 95, 720 160 T 1480 160" />
+        <path d="M-40 180 Q 360 115, 720 180 T 1480 180" />
+        <path d="M-40 200 Q 360 135, 720 200 T 1480 200" />
+        <path d="M-40 220 Q 360 155, 720 220 T 1480 220" />
+        <path d="M-40 240 Q 360 175, 720 240 T 1480 240" />
+      </g>
+      <g stroke="#38BDF8" stroke-width="2" fill="none">
+        <circle cx="720" cy="460" r="185" stroke-dasharray="12 8" />
+        <path d="M 1440 210 A 270 270 0 0 0 1440 750" />
+        <path d="M 0 210 A 270 270 0 0 1 0 750" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- 全螢幕彩帶畫布 -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 全螢幕防護罩碎盾格擋提示層 -->
+  <div id="shield-block-overlay" class="hidden fixed inset-0 z-[9500] pointer-events-none flex items-center justify-center">
+    <div id="shield-block-badge" class="rounded-3xl bg-sky-950/90 border-4 border-sky-300 px-10 py-8 text-center shadow-2xl">
+      <div class="text-7xl mb-2">🛡️💥</div>
+      <div class="text-3xl sm:text-4xl font-black text-sky-200">黃金防護罩格擋成功！</div>
+      <div class="text-lg font-bold text-gold-300 mt-1">成功抵銷本次扣分！</div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast 容器 -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[9000] flex flex-col gap-2 pointer-events-none w-[92vw] max-w-lg items-center"></div>
+
+  <!-- =========================================================
+       開場擂台啟動遮罩（點擊後解鎖 Web Audio 並啟動大廳比賽音樂）
+       ========================================================= -->
+  <div id="start-overlay" class="fixed inset-0 z-[8000] bg-arena-950/96 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="stage-panel rounded-3xl max-w-3xl w-full p-7 sm:p-11 border-2 border-gold-400/70 text-center relative overflow-hidden">
+      <div class="absolute -left-16 -top-16 w-56 h-56 rounded-full bg-gold-400/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-electric-500/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-400/20 border border-gold-400/50 text-gold-300 text-sm sm:text-base font-black mb-4">
+          <span>翰林版七年級國文・第九課</span>
+          <span class="text-electric-400">｜</span>
+          <span>王溢嘉</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-3 leading-tight">
+          <span class="text-gold-gradient">巨星擂台賽</span>
+        </h1>
+        <p class="text-xl sm:text-2xl font-black text-white mb-5">
+          《音樂家與職籃巨星》大螢幕 8 組巔峰前測
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-left">
+          <div class="rounded-2xl bg-arena-900/90 border border-gold-500/35 p-3.5">
+            <div class="text-xl mb-1">🎯 全場統一 200 分</div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium">16 題四大主題盤面，答對 +200，答錯必扣分超刺激！</div>
+          </div>
+          <div class="rounded-2xl bg-arena-900/90 border border-electric-400/35 p-3.5">
+            <div class="text-xl mb-1">🎁 4 大隱藏命運卡</div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium">雙倍狂飆、黃金防護罩、巨星劫分、全場幸運分紅！</div>
+          </div>
+          <div class="rounded-2xl bg-arena-900/90 border border-court-400/35 p-3.5">
+            <div class="text-xl mb-1">🎵 綜藝比賽配樂</div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium">大廳節奏、答題緊張脈動、最後 5 秒心跳聲與凱旋號角！</div>
+          </div>
+        </div>
+
+        <button onclick="App.startCompetition()" class="btn-pro w-full sm:w-auto px-10 py-5 rounded-2xl bg-gradient-to-r from-gold-400 via-court-500 to-court-red text-white font-black text-xl sm:text-2xl shadow-2xl shadow-court-600/40 border-2 border-gold-300/70">
+          🎬 開始比賽（開啟音樂與音效）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       頂部常駐大螢幕導覽與音樂控制列
+       ========================================================= -->
+  <header class="relative z-30 w-full border-b border-gold-500/30 bg-arena-950/88 backdrop-blur-md">
+    <div class="max-w-[1520px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- 品牌標題 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 via-court-500 to-electric-500 p-[2px] shadow-lg shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-arena-900 flex items-center justify-center text-xl">🏆</div>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-lg sm:text-xl tracking-wide text-gold-gradient">巨星擂台賽</span>
+            <span class="hidden md:inline-block text-xs font-black px-2.5 py-0.5 rounded-full bg-electric-500/20 text-electric-400 border border-electric-400/40">翰林七上・第九課《音樂家與職籃巨星》</span>
+          </div>
+          <p class="text-xs text-slate-300 font-bold" id="header-rule-banner">答對 +200 分 ｜ 答錯 -100 分 ｜ 8 組巔峰對決</p>
+        </div>
+      </div>
+
+      <!-- 右側音樂、音效、音量與老師控台 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 比賽音樂開/關 -->
+        <button id="btn-bgm-toggle" onclick="App.toggleBGM()" class="btn-pro px-3 py-2 rounded-xl bg-arena-800 hover:bg-arena-700 border border-gold-400/50 text-xs sm:text-sm font-black text-gold-300 flex items-center gap-1.5">
+          <span id="bgm-icon">🎵</span>
+          <span id="bgm-label">比賽音樂開</span>
+        </button>
+
+        <!-- 音效開/關 -->
+        <button id="btn-sfx-toggle" onclick="App.toggleSFX()" class="btn-pro px-3 py-2 rounded-xl bg-arena-800 hover:bg-arena-700 border border-electric-400/50 text-xs sm:text-sm font-black text-electric-400 flex items-center gap-1.5">
+          <span id="sfx-icon">🔊</span>
+          <span id="sfx-label">音效開</span>
+        </button>
+
+        <!-- 音量控制滑桿 -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-arena-900 border border-slate-700">
+          <span class="text-xs font-bold text-slate-300">音量</span>
+          <input id="volume-slider" type="range" min="0" max="100" value="65" oninput="App.setVolume(this.value)" class="pro-slider w-20" />
+        </div>
+
+        <!-- 🔄 重置題目（彈出雙模式重置選單） -->
+        <button onclick="App.openResetModal()" class="btn-pro px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-300/60 text-xs sm:text-sm font-black text-white flex items-center gap-1.5 shadow">
+          <span>🔄</span><span>重置題目</span>
+        </button>
+
+        <!-- 老師控台 -->
+        <button onclick="App.openTeacherModal()" class="btn-pro px-3.5 py-2 rounded-xl bg-gradient-to-r from-arena-700 to-arena-800 hover:from-gold-600/40 hover:to-arena-700 border border-gold-400/60 text-xs sm:text-sm font-black text-white flex items-center gap-1.5 shadow">
+          <span>⚙️</span><span>老師控台</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       主賽場畫面（專為 16:9 教室投影最佳化）
+       ========================================================= -->
+  <main class="relative z-10 flex-1 flex flex-col w-full max-w-[1520px] mx-auto px-3 sm:px-5 py-2.5 gap-2.5">
+
+    <!-- 頂部賽況控制列 -->
+    <div class="stage-panel rounded-2xl px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- 🎲 命運輪盤抽組 -->
+        <button onclick="Arena.openWheelModal()" class="btn-pro px-4 py-2.5 rounded-xl bg-gradient-to-r from-court-500 to-court-red text-white font-black text-sm sm:text-base shadow-lg shadow-court-600/35 flex items-center gap-2 border border-orange-300/40">
+          <span class="text-lg">🎲</span>
+          <span>命運輪盤抽組</span>
+        </button>
+
+        <!-- 當前上台組別提示 -->
+        <div class="px-3.5 py-2 rounded-xl bg-arena-950/90 border border-electric-400/45 text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+          <span class="text-electric-400 font-black">🎤 當前答題組：</span>
+          <span id="arena-current-team-label" class="text-gold-300 font-black text-sm sm:text-base">請點選下方任一組別或抽輪盤</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- 目前扣分規則標章 -->
+        <div id="top-penalty-pill" class="px-3 py-2 rounded-xl bg-red-950/70 border border-red-400/55 text-xs sm:text-sm font-black text-red-200">
+          答對 +200 ｜ 答錯 -100
+        </div>
+
+        <!-- 進度 -->
+        <div class="px-3 py-2 rounded-xl bg-arena-950/85 border border-slate-700 text-xs sm:text-sm font-black text-slate-200">
+          盤面進度：<span id="arena-progress-count" class="text-gold-300 font-display text-base">0</span> / 16
+        </div>
+
+        <!-- 🏆 終極押分戰 -->
+        <button onclick="FinalBattle.openWagerModal()" class="btn-pro px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 via-amber-400 to-gold-500 text-arena-950 font-black text-sm sm:text-base shadow-lg shadow-gold-500/30 flex items-center gap-1.5">
+          <span class="text-lg">🏆</span>
+          <span>終極押分戰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 8 組即時戰隊計分板（點擊卡片指定當前答題組，點擊隊名修改隊名） -->
+    <div id="scoreboard-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+      <!-- 由 JS 渲染第 1～8 組 -->
+    </div>
+
+    <!-- 4 × 4 全 200 分巨星挑戰盤面 -->
+    <div class="stage-panel rounded-2xl p-2.5 sm:p-4 flex-1 flex flex-col justify-between">
+      <!-- 16 題全數答完後的結算提示橫幅 -->
+      <div id="all-done-banner" class="hidden mb-3 rounded-2xl bg-gradient-to-r from-gold-500/20 via-emerald-500/20 to-electric-500/20 border-2 border-gold-400/80 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🎉</span>
+          <div>
+            <div class="text-base sm:text-lg font-black text-gold-300">全部 16 題已挑戰完成！</div>
+            <div class="text-xs sm:text-sm text-slate-200 font-medium">您可以進入壓軸「終極押分戰」，或一鍵重置題目再戰一輪！</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="App.openResetModal()" class="btn-pro px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow">
+            🔄 重置題目再答一次
+          </button>
+          <button onclick="FinalBattle.openWagerModal()" class="btn-pro px-4 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-court-500 text-arena-950 font-black text-sm shadow">
+            🏆 進入終極押分戰
+          </button>
+        </div>
+      </div>
+
+      <!-- 四大主題表頭 -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-3 mb-2.5">
+        <div class="rounded-xl py-2 sm:py-2.5 px-2 text-center bg-gradient-to-b from-blue-900/90 to-arena-900 border-2 border-electric-400/50 shadow">
+          <div class="text-xl sm:text-2xl leading-none mb-1">🎹</div>
+          <div class="font-black text-sm sm:text-lg md:text-xl text-sky-200 tracking-wide">巨星檔案室</div>
+          <div class="hidden md:block text-xs text-sky-300/80 font-bold">魯賓斯坦・喬丹・王溢嘉</div>
+        </div>
+        <div class="rounded-xl py-2 sm:py-2.5 px-2 text-center bg-gradient-to-b from-amber-900/85 to-arena-900 border-2 border-gold-400/50 shadow">
+          <div class="text-xl sm:text-2xl leading-none mb-1">📖</div>
+          <div class="font-black text-sm sm:text-lg md:text-xl text-gold-300 tracking-wide">文意搶先探</div>
+          <div class="hidden md:block text-xs text-gold-200/80 font-bold">論點推測・舉例論證</div>
+        </div>
+        <div class="rounded-xl py-2 sm:py-2.5 px-2 text-center bg-gradient-to-b from-orange-900/85 to-arena-900 border-2 border-court-400/50 shadow">
+          <div class="text-xl sm:text-2xl leading-none mb-1">✍️</div>
+          <div class="font-black text-sm sm:text-lg md:text-xl text-orange-200 tracking-wide">字詞成語戰</div>
+          <div class="hidden md:block text-xs text-orange-200/80 font-bold">字音字形・勵志成語</div>
+        </div>
+        <div class="rounded-xl py-2 sm:py-2.5 px-2 text-center bg-gradient-to-b from-purple-900/85 to-arena-900 border-2 border-purple-400/50 shadow">
+          <div class="text-xl sm:text-2xl leading-none mb-1">⚡</div>
+          <div class="font-black text-sm sm:text-lg md:text-xl text-purple-200 tracking-wide">思辨擂台區</div>
+          <div class="hidden md:block text-xs text-purple-200/80 font-bold">金句解讀・天賦與苦練</div>
+        </div>
+      </div>
+
+      <!-- 4 × 4 盤面題目格（全部統一 200 分） -->
+      <div id="arena-board-grid" class="grid grid-cols-4 gap-2 sm:gap-3 flex-1">
+        <!-- 由 JS 渲染 16 格 -->
+      </div>
+
+      <!-- 底部操作提示 -->
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 px-1 font-medium">
+        <span>💡 操作提示：點擊上方任一戰隊卡即可套上「聚光燈」指定上台；點擊組名可改名；盤面暗藏 <strong class="text-gold-300">4 張隱藏命運盲盒</strong>！</span>
+        <span class="text-electric-400 font-bold" id="bottom-music-status">🎵 正在播放：選題大廳曲</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1：🎲 命運輪盤抽組彈窗（支援本輪不重複）
+       ========================================================= -->
+  <div id="modal-wheel" class="hidden fixed inset-0 z-50 bg-arena-950/88 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="stage-panel rounded-3xl w-full max-w-3xl p-5 sm:p-7 border-2 border-court-500/75 relative">
+      <button onclick="Arena.closeWheelModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-arena-800 hover:bg-arena-700 text-slate-200 font-black text-lg flex items-center justify-center">✕</button>
+
+      <div class="text-center mb-4">
+        <span class="inline-block px-4 py-1 rounded-full bg-court-500/25 border border-court-400/50 text-court-300 text-sm font-black mb-2">🎲 命運輪盤抽組</span>
+        <h3 class="text-2xl sm:text-3xl font-black text-white">下一位上台挑戰的戰隊是⋯⋯</h3>
+      </div>
+
+      <!-- 本輪不重複開關 -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+        <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-arena-900 border border-gold-500/35 cursor-pointer">
+          <input id="wheel-no-repeat" type="checkbox" checked onchange="Arena.renderWheelGrid()" class="w-4 h-4 accent-gold-400" />
+          <span class="text-sm font-bold text-gold-200">本輪不重複抽到已上台組別（8 組抽完自動重置）</span>
+        </label>
+        <button onclick="Arena.resetWheelHistory()" class="px-3 py-2 rounded-xl bg-arena-800 hover:bg-arena-700 text-xs font-bold text-slate-300 border border-slate-600">
+          ↺ 重置已上台紀錄
+        </button>
+      </div>
+
+      <!-- 8 組大尺寸跑馬燈格 -->
+      <div id="wheel-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+        <!-- 由 JS 填充 -->
+      </div>
+
+      <!-- 抽中結果橫幅 -->
+      <div id="wheel-result-banner" class="hidden mb-5 rounded-2xl bg-gradient-to-r from-gold-500/20 via-court-500/30 to-gold-500/20 border-2 border-gold-400 p-4 text-center">
+        <div class="text-sm font-black text-gold-300">🎉 恭喜幸運上台戰隊！</div>
+        <div id="wheel-winner-name" class="text-3xl font-black text-white mt-1">第 1 組 貝多芬灌籃</div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button id="btn-wheel-spin" onclick="Arena.spinWheel()" class="btn-pro flex-1 min-w-[200px] py-4 px-6 rounded-2xl bg-gradient-to-r from-court-500 to-court-red text-white font-black text-xl shadow-xl">
+          🎲 啟動命運輪盤！
+        </button>
+        <button id="btn-wheel-confirm" onclick="Arena.confirmWheelWinner()" class="hidden btn-pro flex-1 min-w-[200px] py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-400 to-amber-300 text-arena-950 font-black text-xl shadow-xl">
+          🎤 請本組上台選題！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2：🎁 隱藏命運盲盒揭曉彈窗
+       ========================================================= -->
+  <div id="modal-fate" class="hidden fixed inset-0 z-[60] bg-arena-950/92 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="fate-card-inner" class="animate-fate max-w-lg w-full rounded-3xl p-[3px] bg-gradient-to-br from-gold-300 via-court-500 to-electric-400 shadow-2xl">
+      <div class="rounded-[22px] bg-gradient-to-b from-arena-800 to-arena-950 p-7 sm:p-9 text-center">
+        <div class="inline-block px-4 py-1.5 rounded-full bg-gold-400/20 border border-gold-300 text-gold-300 text-sm font-black tracking-widest mb-4">
+          ⚡ 觸發隱藏命運盲盒！
+        </div>
+        <div id="fate-icon" class="text-7xl mb-3">🔥</div>
+        <h3 id="fate-title" class="text-3xl sm:text-4xl font-black text-gold-gradient mb-3">雙倍狂飆</h3>
+        <p id="fate-desc" class="text-slate-100 text-lg sm:text-xl font-bold leading-relaxed mb-7">
+          本題答對直接獲得 400 分！（答錯照常扣分）
+        </p>
+        <button onclick="Arena.proceedFromFateToQuestion()" class="btn-pro w-full py-4 rounded-2xl bg-gradient-to-r from-gold-400 via-court-500 to-court-red text-white font-black text-xl shadow-xl">
+          🔥 接受命運・開啟題目！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3：大螢幕答題視窗（含醒目扣分規則、倒數計時與搶答）
+       ========================================================= -->
+  <div id="modal-question" class="hidden fixed inset-0 z-50 bg-arena-950/94 backdrop-blur-lg flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div id="q-modal-card" class="stage-panel rounded-3xl w-full max-w-5xl p-4 sm:p-6 md:p-7 border-2 border-gold-400/65 my-auto relative">
+
+      <!-- 頂部醒目規則橫條 + 分類 + 倒數計時器 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/80">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="q-cat-badge" class="px-3.5 py-1.5 rounded-xl bg-electric-500/25 border border-electric-400/50 text-sky-200 font-black text-sm sm:text-base">巨星檔案室</span>
+          <span id="q-rule-badge" class="px-3.5 py-1.5 rounded-xl bg-red-950/80 border-2 border-red-400/70 text-gold-300 font-black text-sm sm:text-base shadow">
+            答對 +200 ｜ 答錯 -100
+          </span>
+          <span id="q-fate-badge" class="hidden px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-court-500 to-purple-600 text-white font-black text-sm sm:text-base shadow animate-pulse">🔥 雙倍狂飆</span>
+          <span id="q-buzz-badge" class="hidden px-3.5 py-1.5 rounded-xl bg-red-600 text-white font-black text-sm sm:text-base animate-bounce">⚡ 開放他組搶答中！</span>
+        </div>
+
+        <!-- 倒數計時器 -->
+        <div class="flex items-center gap-2">
+          <div id="q-timer-pill" class="px-4 py-1.5 rounded-2xl bg-arena-950 border-2 border-gold-400/80 flex items-center gap-2 transition-all">
+            <span class="text-lg">⏱️</span>
+            <span id="q-timer-display" class="font-display font-black text-3xl text-gold-300 w-12 text-center">20</span>
+            <span class="text-xs font-bold text-slate-400">秒</span>
+          </div>
+          <button id="q-timer-toggle" onclick="Arena.toggleQuestionTimer()" class="btn-pro px-3 py-2 rounded-xl bg-arena-800 hover:bg-arena-700 border border-slate-600 text-xs sm:text-sm font-black text-white">⏸ 暫停</button>
+          <button onclick="Arena.resetQuestionTimer()" class="btn-pro px-3 py-2 rounded-xl bg-arena-800 hover:bg-arena-700 border border-slate-600 text-xs sm:text-sm font-black text-slate-200">↺ 重設</button>
+          <button onclick="Arena.closeQuestionModal()" class="btn-pro w-10 h-10 rounded-xl bg-arena-800 hover:bg-red-900/70 border border-slate-600 text-slate-200 font-black text-lg flex items-center justify-center" title="關閉返回盤面">✕</button>
+        </div>
+      </div>
+
+      <!-- 1～8 組作答組別選擇列 -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs sm:text-sm font-black text-gold-300" id="q-team-select-prompt">👉 請確認「目前作答組別」（點選組別後即可點選答案）：</span>
+          <span id="q-locked-teams-hint" class="hidden text-xs font-black text-red-400">灰階組別已於本題答錯</span>
+        </div>
+        <div id="q-team-selector" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 sm:gap-2">
+          <!-- 由 JS 渲染 1～8 組 -->
+        </div>
+      </div>
+
+      <!-- 題目主文 -->
+      <div class="rounded-2xl bg-arena-950/80 border border-gold-500/35 p-4 sm:p-6 mb-4">
+        <h3 id="q-text" class="text-xl sm:text-2xl md:text-3xl font-black text-white leading-relaxed">
+          題目載入中...
+        </h3>
+      </div>
+
+      <!-- 4 個大字體選項 -->
+      <div id="q-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <!-- 由 JS 生成 -->
+      </div>
+
+      <!-- 答錯後立即顯示：⚡ 開放他組搶答 ／ 公布解答 -->
+      <div id="q-wrong-actions" class="hidden rounded-2xl bg-red-950/65 border-2 border-red-500/75 p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div id="q-wrong-msg" class="text-lg sm:text-xl font-black text-red-300">❌ 答錯扣分！機會留給其他戰隊！</div>
+          <div id="q-wrong-sub" class="text-xs sm:text-sm text-slate-200 font-medium mt-0.5">老師可點選「開放他組搶答」，搶答成功 +200 分、搶答失敗同樣扣分！</div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="Arena.activateBuzzIn()" class="btn-pro px-5 py-3 rounded-xl bg-gradient-to-r from-court-500 to-court-red text-white font-black text-base shadow-lg">
+            ⚡ 開放他組搶答
+          </button>
+          <button onclick="Arena.revealAnswerOnly()" class="btn-pro px-4 py-3 rounded-xl bg-arena-800 hover:bg-arena-700 border border-slate-500 text-slate-100 font-black text-sm sm:text-base">
+            👀 公布解答
+          </button>
+        </div>
+      </div>
+
+      <!-- 命運卡指定扣分對象（巨星劫分卡答對後顯示） -->
+      <div id="q-fate-action-box" class="hidden rounded-2xl bg-gradient-to-r from-purple-950/85 to-arena-900 border-2 border-gold-400 p-4 mb-4">
+        <div id="q-fate-action-title" class="text-lg font-black text-gold-300 mb-2">⚡ 巨星劫分卡發動！請指定任一組別扣 100 分：</div>
+        <div id="q-fate-action-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <!-- 動態產生 -->
+        </div>
+      </div>
+
+      <!-- 答對慶祝與課堂解析區 -->
+      <div id="q-explain-box" class="hidden rounded-2xl bg-emerald-950/55 border-2 border-emerald-400/70 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div id="q-result-headline" class="text-xl sm:text-2xl font-black text-emerald-300">🎉 恭喜答對！</div>
+          <div id="q-result-points" class="px-4 py-1 rounded-full bg-gold-400 text-arena-950 font-black text-base">+200 分</div>
+        </div>
+        <div class="rounded-xl bg-arena-950/80 p-3.5 border border-emerald-500/35 mb-4">
+          <div class="text-xs sm:text-sm font-black text-gold-300 mb-1">💡 課堂精簡解析</div>
+          <p id="q-explain-text" class="text-slate-100 text-base sm:text-lg leading-relaxed font-medium"></p>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2.5">
+          <button onclick="Arena.resetCurrentQuestion()" class="btn-pro px-5 py-3 rounded-xl bg-gradient-to-r from-electric-500 to-blue-600 text-white font-black text-sm sm:text-base shadow-lg border border-sky-300/50">
+            🔄 重置本題（再答一次）
+          </button>
+          <button onclick="Arena.returnAndKeepUnanswered()" class="btn-pro px-5 py-3 rounded-xl bg-arena-800 hover:bg-arena-700 text-slate-100 font-black text-sm sm:text-base border border-slate-500">
+            ↩️ 退回盤面（保持未作答）
+          </button>
+          <button id="q-btn-back-board" onclick="Arena.closeQuestionModal()" class="btn-pro px-6 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-court-500 text-arena-950 font-black text-sm sm:text-base shadow-lg">
+            ✅ 完成並回盤面
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4：🏆 王牌終極押分戰＆榮耀頒獎典禮（第 17 題）
+       ========================================================= -->
+  <div id="modal-final" class="hidden fixed inset-0 z-[55] bg-arena-950/96 backdrop-blur-xl flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="stage-panel rounded-3xl w-full max-w-5xl p-4 sm:p-7 border-2 border-gold-400/75 my-auto relative">
+      <button onclick="FinalBattle.close()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-arena-800 hover:bg-arena-700 text-slate-200 font-black text-lg flex items-center justify-center z-20">✕</button>
+
+      <!-- 階段一：8 組押注設定 -->
+      <div id="final-step-wager">
+        <div class="text-center mb-5">
+          <span class="inline-block px-4 py-1 rounded-full bg-gold-400/20 border border-gold-400 text-gold-300 text-sm font-black mb-2">🔥 壓軸第 17 題決戰</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-gold-gradient mb-1">王牌終極押分戰！</h2>
+          <p class="text-slate-300 text-sm sm:text-base font-medium">答對加上押注分、答錯扣除押注分；分數低於 200 分的組別享「最高 200 分逆轉保底額度」！</p>
+        </div>
+
+        <div id="final-wager-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <!-- 由 JS 渲染 8 組押注卡 -->
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="FinalBattle.setAllWagers(0.5)" class="btn-pro px-4 py-2.5 rounded-xl bg-arena-800 border border-slate-600 text-slate-200 font-black text-sm">全體押一半</button>
+          <button onclick="FinalBattle.setAllWagers(1)" class="btn-pro px-4 py-2.5 rounded-xl bg-court-600/85 border border-court-400 text-white font-black text-sm">🔥 全體梭哈滿押！</button>
+          <button onclick="FinalBattle.goToQuestion()" class="btn-pro px-8 py-3.5 rounded-2xl bg-gradient-to-r from-gold-400 via-court-500 to-court-red text-white font-black text-lg sm:text-xl shadow-xl">
+            🔒 鎖定押注・揭曉終極大題！
+          </button>
+        </div>
+      </div>
+
+      <!-- 階段二：終極大題與勾選批改 -->
+      <div id="final-step-question" class="hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gold-500/35 pr-12">
+          <div class="flex items-center gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-gold-400 to-court-500 text-arena-950 font-black text-sm sm:text-base">🏆 王牌終極決戰題（第 17 題）</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="final-timer-pill" class="px-4 py-1.5 rounded-2xl bg-arena-950 border-2 border-gold-400 flex items-center gap-2">
+              <span>⏱️</span>
+              <span id="final-timer-display" class="font-display font-black text-2xl sm:text-3xl text-gold-300 w-10 text-center">30</span>
+              <span class="text-xs text-slate-400 font-bold">秒</span>
+            </div>
+            <button id="final-timer-btn" onclick="FinalBattle.toggleTimer()" class="btn-pro px-3.5 py-2 rounded-xl bg-arena-800 border border-slate-600 text-sm font-black text-white">▶ 開始倒數</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-arena-950/85 border-2 border-gold-500/45 p-5 mb-4">
+          <h3 id="final-q-text" class="text-xl sm:text-2xl md:text-3xl font-black text-white leading-relaxed"></h3>
+        </div>
+
+        <div id="final-q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+        <div id="final-reveal-btn-wrap" class="text-center mb-4">
+          <button onclick="FinalBattle.revealFinalAnswer()" class="btn-pro px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-amber-300 text-arena-950 font-black text-xl shadow-xl">
+            ✨ 揭曉正確答案與解析！
+          </button>
+        </div>
+
+        <div id="final-grading-area" class="hidden space-y-4">
+          <div class="rounded-2xl bg-emerald-950/55 border-2 border-emerald-400/70 p-4">
+            <div class="text-sm font-black text-gold-300 mb-1">💡 終極核心解析</div>
+            <p id="final-q-explain" class="text-white text-base font-medium leading-relaxed"></p>
+          </div>
+
+          <div class="rounded-2xl bg-arena-950/85 border border-gold-500/40 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="text-base sm:text-lg font-black text-gold-300">✅ 請點選「答對」的組別（未點選者將扣除押注分）：</div>
+              <div class="flex gap-2">
+                <button onclick="FinalBattle.markAllCorrect(true)" class="px-3 py-1.5 rounded-lg bg-emerald-700/70 text-emerald-100 text-xs font-black">全選答對</button>
+                <button onclick="FinalBattle.markAllCorrect(false)" class="px-3 py-1.5 rounded-lg bg-slate-700 text-slate-200 text-xs font-black">全部清除</button>
+              </div>
+            </div>
+            <div id="final-check-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5"></div>
+            <button onclick="FinalBattle.settleAndAward()" class="btn-pro w-full py-4 rounded-2xl bg-gradient-to-r from-gold-400 via-court-500 to-court-red text-white font-black text-xl shadow-2xl">
+              🏆 結算成績・進入榮耀頒獎典禮！
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段三：🏆 榮耀頒獎典禮 -->
+      <div id="final-step-podium" class="hidden text-center">
+        <div class="mb-4">
+          <span class="inline-block px-4 py-1 rounded-full bg-gold-400/25 border border-gold-300 text-gold-300 text-sm font-black mb-2">🎉 巔峰對決圓滿落幕 🎉</span>
+          <h2 class="text-3xl sm:text-5xl font-black text-gold-gradient">巨星榮耀頒獎典禮</h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-1 font-medium">沒有天生的巨星，唯有不懈的苦練與堅持才能封神！</p>
+        </div>
+
+        <!-- 前三名金銀銅領獎台 -->
+        <div id="podium-top3" class="grid grid-cols-3 items-end gap-2 sm:gap-5 max-w-3xl mx-auto my-6 pt-4"></div>
+
+        <!-- 全場 8 組完整戰績 -->
+        <div class="rounded-2xl bg-arena-950/85 border border-gold-500/35 p-4 mb-6 text-left">
+          <div class="text-sm font-black text-gold-300 mb-3">📋 全班 8 組完整排名榜</div>
+          <div id="podium-full-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="Confetti.burst(150); AudioEngine.playFanfare();" class="btn-pro px-5 py-3 rounded-xl bg-arena-800 border border-gold-400/50 text-gold-300 font-black">
+            🎊 再放一次彩帶煙火！
+          </button>
+          <button onclick="FinalBattle.close()" class="btn-pro px-6 py-3 rounded-xl bg-arena-700 hover:bg-arena-600 text-white font-black">
+            返回大螢幕盤面
+          </button>
+          <button onclick="App.openResetModal()" class="btn-pro px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
+            🔄 重置題目再戰一輪
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5：✏️ 修改隊名彈窗
+       ========================================================= -->
+  <div id="modal-rename" class="hidden fixed inset-0 z-[70] bg-arena-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="stage-panel rounded-3xl w-full max-w-md p-6 border-2 border-gold-400/65">
+      <h3 class="text-xl font-black text-gold-300 mb-1">✏️ 修改戰隊名稱</h3>
+      <p id="rename-subtitle" class="text-sm text-slate-300 mb-4">請輸入第 1 組的新隊名：</p>
+      <input id="rename-input" type="text" maxlength="12" class="w-full px-4 py-3 rounded-xl bg-arena-950 border-2 border-gold-500/50 focus:border-gold-300 focus:outline-none text-white font-black text-lg mb-5" />
+      <div class="flex gap-3">
+        <button onclick="Arena.closeRenameModal()" class="btn-pro flex-1 py-3 rounded-xl bg-arena-800 text-slate-200 font-black">取消</button>
+        <button onclick="Arena.saveTeamName()" class="btn-pro flex-1 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-court-500 text-arena-950 font-black">儲存隊名</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6：⚙️ 老師專用控台面板
+       ========================================================= -->
+  <div id="modal-teacher" class="hidden fixed inset-0 z-[65] bg-arena-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="stage-panel rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col border-2 border-gold-400/65 overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-700/80 flex flex-wrap items-center justify-between gap-3 bg-arena-950/65">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">⚙️</span>
+          <h3 class="text-xl sm:text-2xl font-black text-white">老師專用控台</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="tab-btn-settings" onclick="App.switchTeacherTab('settings')" class="px-4 py-2 rounded-xl bg-gold-400 text-arena-950 font-black text-sm">賽制設定與盲盒座標</button>
+          <button id="tab-btn-bank" onclick="App.switchTeacherTab('bank')" class="px-4 py-2 rounded-xl bg-arena-800 text-slate-200 font-black text-sm border border-slate-600">全部 17 題解析總覽</button>
+          <button onclick="App.closeTeacherModal()" class="w-9 h-9 rounded-xl bg-arena-800 hover:bg-arena-700 text-slate-300 font-black">✕</button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+        <!-- 分頁一：規則設定 -->
+        <div id="teacher-tab-settings" class="space-y-4">
+          <!-- 答錯扣分幅度切換（-100 / -200） -->
+          <div class="rounded-2xl bg-arena-950/80 border border-slate-700 p-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-base sm:text-lg font-black text-white">⚡ 答錯扣分幅度設定</div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">全盤面題目皆為 200 分，可依班級刺激度隨時切換答錯扣 100 分或扣 200 分。</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-pen-100" onclick="App.setPenaltyAmount(100)" class="btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-court-500 text-white border-2 border-gold-300">答錯扣 100 分</button>
+              <button id="btn-pen-200" onclick="App.setPenaltyAmount(200)" class="btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-arena-800 text-slate-300 border-2 border-slate-600">答錯扣 200 分</button>
+            </div>
+          </div>
+
+          <!-- 答題倒數秒數切換（15 / 20 / 30 秒） -->
+          <div class="rounded-2xl bg-arena-950/80 border border-slate-700 p-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-base sm:text-lg font-black text-white">⏱️ 答題倒數計時秒數</div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">最後 5 秒將自動觸發急促心跳滴答聲與紅光警報。</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-sec-15" onclick="App.setQuestionSeconds(15)" class="btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-arena-800 text-slate-300 border-2 border-slate-600">15 秒</button>
+              <button id="btn-sec-20" onclick="App.setQuestionSeconds(20)" class="btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-electric-500 text-white border-2 border-sky-200">20 秒</button>
+              <button id="btn-sec-30" onclick="App.setQuestionSeconds(30)" class="btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-arena-800 text-slate-300 border-2 border-slate-600">30 秒</button>
+            </div>
+          </div>
+
+          <!-- 偷看本局 4 張命運盲盒座標 -->
+          <div class="rounded-2xl bg-arena-950/80 border border-gold-500/35 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+              <div class="text-base font-black text-gold-300">🔮 本局 4 張隱藏命運盲盒座標（僅教師檢視）</div>
+              <button id="btn-peek-fate" onclick="App.togglePeekFate()" class="btn-pro px-3.5 py-1.5 rounded-xl bg-arena-800 border border-gold-400/50 text-xs font-black text-gold-200">
+                👁️ 盤面顯示微標記：關
+              </button>
+            </div>
+            <div id="teacher-fate-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
+          </div>
+
+          <!-- 重置題目與比賽進度 -->
+          <div class="rounded-2xl bg-red-950/40 border border-red-500/45 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-base sm:text-lg font-black text-red-300">🔄 重置題目／重開比賽</div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">可選擇「只重置全部題目（保留分數）」再戰一輪，或「全部歸零」重新開局。</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="App.resetQuestionsOnly(false)" class="btn-pro px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm">
+                🔄 只重置全部題目（保留分數）
+              </button>
+              <button id="btn-reset-step1" onclick="App.askResetConfirm()" class="btn-pro px-4 py-2.5 rounded-xl bg-red-600/85 hover:bg-red-600 text-white font-black text-sm">♻️ 全部歸零重置</button>
+              <div id="btn-reset-step2" class="hidden flex items-center gap-2">
+                <span class="text-xs font-black text-red-300">確定清空？</span>
+                <button onclick="App.resetArenaAll(false)" class="px-3.5 py-2 rounded-xl bg-red-600 text-white font-black text-xs">確定歸零</button>
+                <button onclick="App.cancelResetConfirm()" class="px-3 py-2 rounded-xl bg-arena-800 text-slate-300 font-bold text-xs">取消</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分頁二：全部 17 題解析總覽 -->
+        <div id="teacher-tab-bank" class="hidden space-y-5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 7：🔄 全盤題目重置選項視窗
+       ========================================================= -->
+  <div id="modal-reset-choice" class="hidden fixed inset-0 z-[75] bg-arena-950/88 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="stage-panel rounded-3xl w-full max-w-lg p-6 sm:p-7 border-2 border-emerald-400/70 relative">
+      <button onclick="App.closeResetModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-arena-800 hover:bg-arena-700 text-slate-300 font-black">✕</button>
+
+      <div class="text-center mb-5">
+        <div class="text-5xl mb-2">🔄</div>
+        <h3 class="text-2xl sm:text-3xl font-black text-white">選擇重置方式</h3>
+        <p class="text-sm text-slate-300 mt-1">要保留目前各組戰績繼續再答一輪，還是全部歸零重新開局？</p>
+      </div>
+
+      <div class="space-y-3">
+        <button onclick="App.resetQuestionsOnly(true)" class="btn-pro w-full p-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 border-2 border-emerald-300/70 text-left flex items-center gap-4 shadow-xl">
+          <span class="text-3xl shrink-0">🔄</span>
+          <div>
+            <div class="text-lg font-black text-white">只重置全部題目（保留各組分數）</div>
+            <div class="text-xs sm:text-sm text-emerald-100 mt-0.5">16 題全部恢復未作答、命運盲盒重新洗牌，各組分數與連勝完整保留！</div>
+          </div>
+        </button>
+
+        <button onclick="App.resetArenaAll(true)" class="btn-pro w-full p-4 rounded-2xl bg-gradient-to-r from-red-700 to-rose-700 border-2 border-red-400/70 text-left flex items-center gap-4 shadow-xl">
+          <span class="text-3xl shrink-0">♻️</span>
+          <div>
+            <div class="text-lg font-black text-white">題目與分數全部歸零（重新開局）</div>
+            <div class="text-xs sm:text-sm text-red-100 mt-0.5">所有題目、8 組分數、連勝、防護罩與輪盤上台紀錄完全歸零。</div>
+          </div>
+        </button>
+      </div>
+
+      <button onclick="App.closeResetModal()" class="btn-pro w-full mt-4 py-3 rounded-xl bg-arena-800 hover:bg-arena-700 text-slate-300 font-black text-sm">
+        先不重置，返回畫面
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       核心 JavaScript（題庫 + Web Audio 三段式配樂引擎 + 競賽邏輯）
+       ========================================================= -->
+  <script>
+    /* ============================================================================
+       1. 翰林七上第九課《音樂家與職籃巨星》（王溢嘉）嚴謹 17 題前測題庫
+          4 大主題 × 4 題（全 200 分）+ 第 17 題王牌終極押分題
+       ============================================================================ */
+    const CATEGORIES = [
+      { id: 'star',  name: '巨星檔案室', icon: '🎹', sub: '魯賓斯坦・喬丹・王溢嘉' },
+      { id: 'read',  name: '文意搶先探', icon: '📖', sub: '論點推測・舉例論證' },
+      { id: 'word',  name: '字詞成語戰', icon: '✍️', sub: '字音字形・勵志成語' },
+      { id: 'think', name: '思辨擂台區', icon: '⚡', sub: '金句解讀・天賦與苦練' }
+    ];
+
+    const BOARD_QUESTIONS = [
+      // -------- 欄位一：🎹 巨星檔案室 --------
+      {
+        id: 'star-1', catId: 'star', catName: '巨星檔案室', row: 1, points: 200,
+        question: '《音樂家與職籃巨星》的作者「王溢嘉」以擅長撰寫青少年勵志散文聞名，請問他原本是哪個領域出身，且著有哪本暢銷代表作？',
+        options: [
+          '職業籃球教練，著有《灌籃筆記》',
+          '醫學系畢業的醫師作家，著有《青春第二課》',
+          '交響樂團指揮，著有《古典音樂史》',
+          '電視體育主播，著有《球場傳奇》'
+        ],
+        answer: 1,
+        explain: '王溢嘉畢業於臺大醫學系，棄醫從文後成為知名醫師作家，代表作《青春第二課》深獲中學生喜愛。'
+      },
+      {
+        id: 'star-2', catId: 'star', catName: '巨星檔案室', row: 2, points: 200,
+        question: '課文中的鋼琴大師「魯賓斯坦」曾說過一句名言：「如果我一天不練琴，我自己知道；兩天不練，樂評家知道；三天不練，誰會知道？」',
+        options: ['我的鋼琴老師知道', '全場的聽眾都知道', '樂團指揮才會知道', '其實沒有人會發現'],
+        answer: 1,
+        explain: '魯賓斯坦以此名言提醒自己絕不能鬆懈，哪怕已貴為世界級大師，高齡時依然堅持每天練琴。'
+      },
+      {
+        id: 'star-3', catId: 'star', catName: '巨星檔案室', row: 3, points: 200,
+        question: '被譽為「籃球之神」的麥可・喬丹，在高中時期曾遭遇哪一次重大打擊，反而成為他瘋狂苦練的轉捩點？',
+        options: [
+          '高中二年級時落選學校籃球校隊',
+          '比賽時不小心投進烏龍球被禁賽',
+          '因為身高太高被教練要求改打排球',
+          '忘記帶球鞋而錯過全國總決賽'
+        ],
+        answer: 0,
+        explain: '喬丹高二落選校隊後回家痛哭，卻沒有放棄，反而從此每天天未亮就苦練跳投，化挫折為最強動力。'
+      },
+      {
+        id: 'star-4', catId: 'star', catName: '巨星檔案室', row: 4, points: 200,
+        question: '關於麥可・喬丹的傳奇生涯，他曾坦承自己「生涯投失超過九千球、輸掉近三百場比賽」，他想藉此傳達什麼態度？',
+        options: [
+          '承認自己其實沒有投籃天分',
+          '抱怨隊友沒有把球傳好',
+          '正因為不斷面對失敗、永不放棄苦練，才造就今日的成功',
+          '提醒大家不要輕易嘗試高難度投籃'
+        ],
+        answer: 2,
+        explain: '喬丹的名言正是「我一次又一次地失敗，這就是我成功的原因」，展現極致苦練與永不放棄的精神。'
+      },
+
+      // -------- 欄位二：📖 文意搶先探 --------
+      {
+        id: 'read-1', catId: 'read', catName: '文意搶先探', row: 1, points: 200,
+        question: '作者為了證明「成功來自苦練」，刻意同時列舉「音樂家」與「職籃巨星」這兩個截然不同領域的人物，主要用意是什麼？',
+        options: [
+          '為了比較彈鋼琴和打籃球哪個比較辛苦',
+          '證明「苦練才能成功」的道理跨領域都適用，讓論點更有說服力',
+          '因為作者剛好只認識這兩位外國名人',
+          '為了讓文章字數達到標準'
+        ],
+        answer: 1,
+        explain: '跨越藝文界與體育界舉例，能展現論點的普遍性，這是論說文中極具說服力的「舉例論證」手法。'
+      },
+      {
+        id: 'read-2', catId: 'read', catName: '文意搶先探', row: 2, points: 200,
+        question: '課文中直接引述魯賓斯坦「一天不練琴，自己知道……」以及喬丹的名言來支持作者的觀點，這種論證手法稱為什麼？',
+        options: ['引用論證', '譬喻修辭', '倒敘描寫', '借景抒情'],
+        answer: 0,
+        explain: '在議論文中引述名人名言或格言警句來增強說服力，稱為「引用論證」。'
+      },
+      {
+        id: 'read-3', catId: 'read', catName: '文意搶先探', row: 3, points: 200,
+        question: '在議論文的結構中，「沒有天生的巨星，成功來自不懈的苦練」是作者的主張；「喬丹苦練跳投」則是支持主張的事實。兩者依序稱為？',
+        options: ['論據、論點', '論點、論據', '開頭、結尾', '誇飾、映襯'],
+        answer: 1,
+        explain: '作者提出的核心看法與主張稱為「論點」，用來證明論點的具體事例與名言則稱為「論據」。'
+      },
+      {
+        id: 'read-4', catId: 'read', catName: '文意搶先探', row: 4, points: 200,
+        question: '像《音樂家與職籃巨星》這樣，一邊敘述名人勵志故事，一邊發表作者見解與人生道理的寫作方式，稱為什麼？',
+        options: ['純粹記敘', '科幻想像', '夾敘夾議', '寫景抒情'],
+        answer: 2,
+        explain: '「夾敘夾議」結合了生動的故事敘述與深刻的道理剖析，能讓議論文讀起來精彩不枯燥。'
+      },
+
+      // -------- 欄位三：✍️ 字詞成語戰 --------
+      {
+        id: 'word-1', catId: 'word', catName: '字詞成語戰', row: 1, points: 200,
+        question: '「魯賓斯坦的演奏技藝已經達到□□□□的境界，令全場樂迷如痴如醉。」空格中最適合填入哪個成語？',
+        options: ['曇花一現', '爐火純青', '一曝十寒', '畫蛇添足'],
+        answer: 1,
+        explain: '「爐火純青」原指道家煉丹火候純熟，現用來比喻學問、技術或功夫達到純熟完美的最高境界。'
+      },
+      {
+        id: 'word-2', catId: 'word', catName: '字詞成語戰', row: 2, points: 200,
+        question: '下列哪一個成語的用字完全正確，沒有錯別字？',
+        options: ['如雷慣耳', '契而不捨', '渾然天成', '苦心孤億'],
+        answer: 2,
+        explain: '正確寫法應為：如雷「貫」耳、「鍥」而不捨、苦心孤「詣」；只有「渾然天成」完全正確！'
+      },
+      {
+        id: 'word-3', catId: 'word', catName: '字詞成語戰', row: 3, points: 200,
+        question: '「許多人只看到巨星在場上□□□□的表現，卻沒看見他們背後□□□□、默默苦練的汗水。」空格依序最適合填入？',
+        options: [
+          '曇花一現／如雷貫耳',
+          '渾然天成／苦心孤詣',
+          '一曝十寒／爐火純青',
+          '如雷貫耳／曇花一現'
+        ],
+        answer: 1,
+        explain: '「渾然天成」形容自然流暢毫無雕琢痕跡；「苦心孤詣」形容費盡心思、刻苦鑽研達到極高造詣。'
+      },
+      {
+        id: 'word-4', catId: 'word', catName: '字詞成語戰', row: 4, points: 200,
+        question: '如果一位選手仗著天分不肯持續練習，成名沒多久就迅速消失在體壇，最適合用哪個成語來形容他的名氣？',
+        options: ['鍥而不捨', '如雷貫耳', '曇花一現', '爐火純青'],
+        answer: 2,
+        explain: '「曇花一現」比喻美好的事物或榮耀只出現極短的時間便迅速消逝，常與長久苦練的巨星作對比。'
+      },
+
+      // -------- 欄位四：⚡ 思辨擂台區 --------
+      {
+        id: 'think-1', catId: 'think', catName: '思辨擂台區', row: 1, points: 200,
+        question: '「麥可・喬丹」這個名字在全世界「如雷貫耳」，請問「如雷貫耳」在這裡是什麼意思？',
+        options: [
+          '形容球場上的加油聲像打雷一樣吵雜',
+          '形容名聲極為響亮，幾乎無人不知',
+          '形容打雷時耳朵會感到非常疼痛',
+          '形容投籃命中籃框的聲音非常大'
+        ],
+        answer: 1,
+        explain: '「如雷貫耳」形容人的名聲很大，像雷聲貫穿耳朵一樣響亮，家喻戶曉。'
+      },
+      {
+        id: 'think-2', catId: 'think', catName: '思辨擂台區', row: 2, points: 200,
+        question: '如果有同學感嘆：「我天生就不是唸書或運動的料，再怎麼努力也沒用啦！」站在本課的立場，你最應該如何回應？',
+        options: [
+          '沒錯，成功百分之百全靠天生基因決定',
+          '那就直接放棄，找完全不用練習的事就好',
+          '沒有天生的巨星，天分只是起點，唯有鍥而不捨的苦練才能突破自己',
+          '只要買最貴的球鞋或鋼琴就能自然變強'
+        ],
+        answer: 2,
+        explain: '《音樂家與職籃巨星》的核心主旨正是打破「天生天才」的迷思，強調唯有苦練與堅持才能成就卓越。'
+      },
+      {
+        id: 'think-3', catId: 'think', catName: '思辨擂台區', row: 3, points: 200,
+        question: '俗諺說「台上一分鐘，台下十年功」，這句話與魯賓斯坦、麥可・喬丹的故事有什麼共通點？',
+        options: [
+          '表演和比賽的時間都只有一分鐘',
+          '光鮮亮麗的耀眼瞬間，全建立在長期看不見的刻苦訓練之上',
+          '一定要練習滿十年才准參加任何比賽',
+          '在台下練習比上台比賽還容易'
+        ],
+        answer: 1,
+        explain: '無論是音樂廳的演奏或職籃場上的絕殺，背後全是無數個日夜重複枯燥基本功的累積。'
+      },
+      {
+        id: 'think-4', catId: 'think', catName: '思辨擂台區', row: 4, points: 200,
+        question: '魯賓斯坦即使已經年過八十、享譽國際，仍然堅持每天練琴。這件事最能破除一般人的哪種錯誤心態？',
+        options: [
+          '覺得自己已經很厲害、功成名就，就可以鬆懈不再練習',
+          '覺得年紀大了就應該改去打籃球',
+          '覺得彈鋼琴不需要看樂譜',
+          '覺得聽眾根本聽不出琴藝的差別'
+        ],
+        answer: 0,
+        explain: '真正的巨星從不因成就而自滿，唯有持續精進與自律，才能讓實力長青不墜，避免「曇花一現」。'
+      }
+    ];
+
+    // 第 17 題：王牌終極押分題
+    const FINAL_QUESTION = {
+      id: 'final-17',
+      catName: '王牌終極押分題',
+      question: '鋼琴大師魯賓斯坦與籃球之神麥可・喬丹，一個在金色音樂廳、一個在熱血職籃場，但他們從「優秀」蛻變為「傳奇巨星」最關鍵的共通密碼是什麼？',
+      options: [
+        '兩人從小都一帆風順，從未經歷任何失敗與挫折',
+        '兩人都只靠與生俱來的驚人天分，不需要每天練習',
+        '兩人都不滿足於現狀，正視不足與失敗，以極致的苦練與堅持不斷超越自我',
+        '兩人都曾放棄原本的專長，轉行去挑戰對方的領域'
+      ],
+      answer: 2,
+      explain: '沒有天生的巨星！魯賓斯坦高齡仍日日練琴、喬丹落選校隊與投失九千球仍永不放棄，兩人同樣以「自覺＋苦練＋堅持」締造傳奇，這正是本課最核心的精神！'
+    };
+
+    // 4 張隱藏命運盲盒（依需求精準設計）
+    const FATE_CARDS = [
+      {
+        type: 'double',
+        icon: '🔥',
+        title: '雙倍狂飆',
+        short: '🔥 雙倍狂飆 (400分)',
+        desc: '本題答對直接獲得 400 分！（答錯照常扣分，高風險高報酬！）'
+      },
+      {
+        type: 'shield',
+        icon: '🛡️',
+        title: '黃金防護罩',
+        short: '🛡️ 黃金防護罩',
+        desc: '立即獲得一面黃金防護罩，自動抵銷下一次答錯的扣分！'
+      },
+      {
+        type: 'steal',
+        icon: '⚡',
+        title: '巨星劫分卡',
+        short: '⚡ 巨星劫分卡',
+        desc: '本題若答對，除了拿 200 分，還可指定任一組別扣 100 分！'
+      },
+      {
+        type: 'share',
+        icon: '🎁',
+        title: '全場幸運分紅',
+        short: '🎁 全場幸運分紅',
+        desc: '本題若答對，不只本組拿 200 分，目前全場最低分組別也加 100 分！'
+      }
+    ];
+
+    // 8 組戰隊預設隊名與專屬代表色
+    const TEAM_PROFILES = [
+      { name: '貝多芬灌籃', badgeBg: 'bg-sky-500',     border: 'border-sky-400/50' },
+      { name: '喬丹交響樂', badgeBg: 'bg-amber-500',   border: 'border-amber-400/50' },
+      { name: '莫札特三分', badgeBg: 'bg-rose-500',    border: 'border-rose-400/50' },
+      { name: '魯賓斯坦絕殺', badgeBg: 'bg-emerald-500', border: 'border-emerald-400/50' },
+      { name: '蕭邦快攻隊', badgeBg: 'bg-purple-500',  border: 'border-purple-400/50' },
+      { name: '公牛協奏曲', badgeBg: 'bg-orange-500',  border: 'border-orange-400/50' },
+      { name: '巴哈大三元', badgeBg: 'bg-cyan-500',    border: 'border-cyan-400/50' },
+      { name: '音符扣籃王', badgeBg: 'bg-pink-500',    border: 'border-pink-400/50' }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    /* ============================================================================
+       2. Web Audio API 三段式比賽背景音樂與完整音效引擎（零外部音檔）
+          - lobby  : 120 BPM 輕快熱血綜藝競賽節奏
+          - tension: 132 BPM 緊湊答題脈動節奏（最後 5 秒額外觸發急促心跳聲）
+          - victory: 126 BPM 榮耀頒獎典禮凱旋號角與歡慶樂段
+       ============================================================================ */
+    const AudioEngine = {
+      ctx: null,
+      masterGain: null,
+      bgmGain: null,
+      sfxGain: null,
+      bgmEnabled: true,
+      sfxEnabled: true,
+      volume: 0.65,
+      currentMode: 'none', // 'none' | 'lobby' | 'tension' | 'victory'
+      seqTimer: null,
+      step: 0,
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.volume;
+            this.masterGain.connect(this.ctx.destination);
+
+            this.bgmGain = this.ctx.createGain();
+            this.bgmGain.gain.value = this.bgmEnabled ? 0.34 : 0;
+            this.bgmGain.connect(this.masterGain);
+
+            this.sfxGain = this.ctx.createGain();
+            this.sfxGain.gain.value = this.sfxEnabled ? 0.85 : 0;
+            this.sfxGain.connect(this.masterGain);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (e) {}
+      },
+
+      setMasterVolume(val01) {
+        this.volume = val01;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(val01, this.ctx.currentTime, 0.04);
+        }
+      },
+
+      setBGM(enabled) {
+        this.bgmEnabled = enabled;
+        if (this.bgmGain && this.ctx) {
+          this.bgmGain.gain.setTargetAtTime(enabled ? 0.34 : 0, this.ctx.currentTime, 0.06);
+        }
+      },
+
+      setSFX(enabled) {
+        this.sfxEnabled = enabled;
+        if (this.sfxGain && this.ctx) {
+          this.sfxGain.gain.setTargetAtTime(enabled ? 0.85 : 0, this.ctx.currentTime, 0.04);
+        }
+      },
+
+      // 溫潤濾波合成音色（用於背景音樂，不刺耳）
+      bgmNote(freq, dur, type = 'triangle', vol = 0.2, cutoff = 1400, delay = 0) {
+        if (!this.ctx || !this.bgmEnabled) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(cutoff, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.bgmGain);
+
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      },
+
+      // 合成大鼓 Kick
+      bgmKick(vol = 0.42) {
+        if (!this.ctx || !this.bgmEnabled) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(130, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(this.bgmGain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      },
+
+      // 合成輕快 Hi-Hat 節拍
+      bgmHat(vol = 0.08) {
+        if (!this.ctx || !this.bgmEnabled) return;
+        const now = this.ctx.currentTime;
+        const bufferSize = this.ctx.sampleRate * 0.035;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(6500, now);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.bgmGain);
+        noise.start(now);
+      },
+
+      // 切換三段式比賽音樂
+      setMusicMode(mode) {
+        if (this.currentMode === mode) return;
+        this.stopBGM();
+        this.currentMode = mode;
+        this.step = 0;
+
+        const statusLabel = document.getElementById('bottom-music-status');
+        if (statusLabel) {
+          const map = {
+            lobby: '🎵 正在播放：選題大廳曲（120 拍輕快綜藝節奏）',
+            tension: '🎵 正在播放：答題緊張曲（132 拍競技脈動）',
+            victory: '🎵 正在播放：榮耀頒獎曲（凱旋號角歡慶）'
+          };
+          statusLabel.textContent = map[mode] || '🎵 比賽音樂待機中';
+        }
+
+        if (mode === 'lobby') {
+          // 120 BPM => 16分音符為 125ms
+          this.seqTimer = setInterval(() => this.tickLobby(), 125);
+        } else if (mode === 'tension') {
+          // 132 BPM => 16分音符約 113ms
+          this.seqTimer = setInterval(() => this.tickTension(), 113);
+        } else if (mode === 'victory') {
+          // 126 BPM => 8分音符約 238ms
+          this.seqTimer = setInterval(() => this.tickVictory(), 238);
+        }
+      },
+
+      stopBGM() {
+        if (this.seqTimer) {
+          clearInterval(this.seqTimer);
+          this.seqTimer = null;
+        }
+      },
+
+      // (1) 選題大廳曲：輕快熱血綜藝競賽感（C 大調進行 C - G - Am - F）
+      tickLobby() {
+        const s = this.step % 32;
+        // 鼓組
+        if (s % 4 === 0) this.bgmKick(0.35);
+        if (s % 2 === 1) this.bgmHat(0.06);
+
+        // 貝斯線
+        const bassSeq = [
+          130.81, 0, 130.81, 0, 164.81, 0, 196.00, 0,
+          196.00, 0, 196.00, 0, 146.83, 0, 196.00, 0,
+          220.00, 0, 220.00, 0, 164.81, 0, 220.00, 0,
+          174.61, 0, 174.61, 0, 196.00, 0, 146.83, 0
+        ];
+        if (bassSeq[s]) this.bgmNote(bassSeq[s], 0.22, 'triangle', 0.26, 650);
+
+        // 明亮綜藝主旋律（鋼琴感方波+低通濾波）
+        const melSeq = [
+          523.25, 0, 659.25, 0, 783.99, 0, 659.25, 587.33,
+          587.33, 0, 493.88, 0, 587.33, 0, 783.99, 0,
+          659.25, 0, 523.25, 0, 659.25, 0, 880.00, 783.99,
+          698.46, 0, 659.25, 0, 587.33, 0, 493.88, 0
+        ];
+        if (melSeq[s]) this.bgmNote(melSeq[s], 0.20, 'triangle', 0.16, 1800);
+
+        // 和弦鋪底
+        if (s === 0)  [261.63, 329.63, 392.00].forEach(n => this.bgmNote(n, 0.85, 'sine', 0.08, 1200));
+        if (s === 8)  [196.00, 246.94, 293.66].forEach(n => this.bgmNote(n, 0.85, 'sine', 0.08, 1200));
+        if (s === 16) [220.00, 261.63, 329.63].forEach(n => this.bgmNote(n, 0.85, 'sine', 0.08, 1200));
+        if (s === 24) [174.61, 220.00, 261.63].forEach(n => this.bgmNote(n, 0.85, 'sine', 0.08, 1200));
+
+        this.step++;
+      },
+
+      // (2) 答題緊張曲：132 BPM 緊湊脈動（小調益智競技感）
+      tickTension() {
+        const s = this.step % 16;
+        // 緊湊心跳底鼓
+        if (s % 4 === 0) this.bgmKick(0.42);
+        if (s % 2 === 0) this.bgmHat(0.055);
+
+        // 緊張脈動低音（Dm -> Bb -> Gm -> A）
+        const pulseBass = [
+          146.83, 146.83, 0, 146.83, 174.61, 0, 146.83, 0,
+          116.54, 116.54, 0, 116.54, 130.81, 0, 110.00, 0
+        ];
+        if (pulseBass[s]) this.bgmNote(pulseBass[s], 0.14, 'sawtooth', 0.14, 520);
+
+        // 懸疑高音琶音
+        const arp = [
+          587.33, 0, 698.46, 0, 880.00, 0, 698.46, 0,
+          587.33, 0, 698.46, 0, 830.61, 0, 880.00, 0
+        ];
+        if (arp[s]) this.bgmNote(arp[s], 0.12, 'sine', 0.11, 1400);
+
+        this.step++;
+      },
+
+      // (3) 榮耀頒獎曲：凱旋號角與歡慶樂段
+      tickVictory() {
+        const s = this.step % 16;
+        if (s % 2 === 0) this.bgmKick(0.36);
+        this.bgmHat(0.06);
+
+        const fanfareMel = [
+          523.25, 659.25, 783.99, 1046.50,
+          987.77, 1046.50, 783.99, 0,
+          880.00, 1046.50, 1174.66, 1318.51,
+          1046.50, 783.99, 1046.50, 0
+        ];
+        if (fanfareMel[s]) {
+          this.bgmNote(fanfareMel[s], 0.30, 'triangle', 0.22, 2400);
+          this.bgmNote(fanfareMel[s] / 2, 0.30, 'sawtooth', 0.08, 1100);
+        }
+        if (s % 4 === 0) {
+          [261.63, 329.63, 392.00].forEach(n => this.bgmNote(n, 0.85, 'sine', 0.10, 1500));
+        }
+        this.step++;
+      },
+
+      // -------- 獨立互動音效（受 sfxEnabled 控制） --------
+      sfxTone(freq, dur, type = 'triangle', vol = 0.24, delay = 0) {
+        if (!this.sfxEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+        } catch (e) {}
+      },
+
+      playClick() {
+        this.sfxTone(660, 0.055, 'triangle', 0.16, 0);
+      },
+
+      playTimerTick(urgent = false) {
+        if (urgent) {
+          // 最後 5 秒急促心跳滴答聲
+          this.sfxTone(1046, 0.07, 'square', 0.16, 0);
+          this.sfxTone(1396, 0.07, 'square', 0.14, 0.11);
+        } else {
+          this.sfxTone(800, 0.04, 'triangle', 0.10, 0);
+        }
+      },
+
+      playWheelTick(stepNum) {
+        this.sfxTone(460 + (stepNum % 8) * 42, 0.05, 'triangle', 0.18, 0);
+      },
+
+      playTeamEnter() {
+        [587.33, 739.99, 880.00, 1174.66].forEach((n, i) => {
+          this.sfxTone(n, 0.34, 'triangle', 0.24, i * 0.075);
+        });
+      },
+
+      playFateReveal() {
+        [392.00, 493.88, 587.33, 783.99, 987.77, 1174.66].forEach((n, i) => {
+          this.sfxTone(n, 0.32, 'sine', 0.22, i * 0.06);
+        });
+      },
+
+      playCorrect() {
+        [523.25, 659.25, 783.99, 1046.50].forEach((n, i) => {
+          this.sfxTone(n, 0.30, 'triangle', 0.26, i * 0.065);
+          this.sfxTone(n * 2, 0.22, 'sine', 0.10, i * 0.065);
+        });
+      },
+
+      playWrong() {
+        this.sfxTone(205, 0.24, 'sawtooth', 0.22, 0);
+        this.sfxTone(145, 0.42, 'sawtooth', 0.26, 0.17);
+      },
+
+      playShieldBlock() {
+        // 清脆金屬格擋 + 能量護盾回彈聲
+        this.sfxTone(1200, 0.14, 'triangle', 0.26, 0);
+        this.sfxTone(880, 0.22, 'sine', 0.24, 0.07);
+        this.sfxTone(1560, 0.32, 'triangle', 0.20, 0.14);
+      },
+
+      playBuzzAlarm() {
+        // 搶答警報聲
+        this.sfxTone(880, 0.10, 'square', 0.16, 0);
+        this.sfxTone(1174, 0.12, 'square', 0.16, 0.11);
+        this.sfxTone(1567, 0.22, 'square', 0.18, 0.23);
+      },
+
+      playReset() {
+        // 清脆上升刷屏重置音效
+        [392.00, 523.25, 659.25, 783.99, 1046.50].forEach((n, i) => {
+          this.sfxTone(n, 0.14, 'sine', 0.18, i * 0.045);
+        });
+      },
+
+      playFanfare() {
+        const seq = [
+          { f: 523.25, d: 0.14, t: 0.00 },
+          { f: 523.25, d: 0.14, t: 0.15 },
+          { f: 523.25, d: 0.14, t: 0.30 },
+          { f: 659.25, d: 0.28, t: 0.45 },
+          { f: 587.33, d: 0.15, t: 0.76 },
+          { f: 659.25, d: 0.15, t: 0.93 },
+          { f: 783.99, d: 0.55, t: 1.10 },
+          { f: 1046.5, d: 0.75, t: 1.10 }
+        ];
+        seq.forEach(s => {
+          this.sfxTone(s.f, s.d, 'triangle', 0.25, s.t);
+          this.sfxTone(s.f / 2, s.d, 'sawtooth', 0.08, s.t);
+        });
+      }
+    };
+
+    /* ============================================================================
+       3. Canvas 彩帶雨特效
+       ============================================================================ */
+    const Confetti = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      animId: null,
+
+      init() {
+        this.canvas = document.getElementById('confetti-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      },
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+
+      burst(count = 100) {
+        const colors = ['#FACC15', '#FEF08A', '#38BDF8', '#F97316', '#EF4444', '#34D399', '#FFFFFF'];
+        const w = this.canvas.width;
+        const h = this.canvas.height;
+        for (let i = 0; i < count; i++) {
+          const left = i % 2 === 0;
+          this.particles.push({
+            x: left ? w * 0.16 + Math.random() * w * 0.22 : w * 0.62 + Math.random() * w * 0.22,
+            y: h * 0.35 + (Math.random() - 0.5) * 140,
+            vx: (Math.random() - 0.5) * 15,
+            vy: -Math.random() * 13 - 4,
+            size: Math.random() * 9 + 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.26,
+            gravity: 0.28 + Math.random() * 0.12,
+            alpha: 1,
+            shape: Math.random() > 0.3 ? 'rect' : 'circle'
+          });
+        }
+        if (!this.animId) this.loop();
+      },
+
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.99;
+          p.rot += p.vRot;
+          if (p.y > this.canvas.height * 0.8) p.alpha -= 0.025;
+          if (p.alpha <= 0 || p.y > this.canvas.height + 40) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+          this.ctx.save();
+          this.ctx.globalAlpha = Math.max(0, p.alpha);
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate(p.rot);
+          this.ctx.fillStyle = p.color;
+          if (p.shape === 'rect') {
+            this.ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          } else {
+            this.ctx.beginPath();
+            this.ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+          this.ctx.restore();
+        }
+        if (this.particles.length > 0) {
+          this.animId = requestAnimationFrame(() => this.loop());
+        } else {
+          this.animId = null;
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+      }
+    };
+
+    /* ============================================================================
+       4. 輕量提示 Toast 與碎盾動畫
+       ============================================================================ */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styleMap = {
+        info: 'bg-arena-800/95 border-gold-400/75 text-gold-200',
+        success: 'bg-emerald-900/95 border-emerald-400 text-emerald-100',
+        warn: 'bg-red-900/95 border-red-400 text-white'
+      };
+      el.className = `px-5 py-3 rounded-2xl border-2 font-black text-sm sm:text-base shadow-2xl backdrop-blur-md transition-all duration-300 transform translate-y-4 opacity-0 ${styleMap[type] || styleMap.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-4', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 2700);
+    }
+
+    function playShieldBlockVisual() {
+      const overlay = document.getElementById('shield-block-overlay');
+      const badge = document.getElementById('shield-block-badge');
+      overlay.classList.remove('hidden');
+      badge.classList.remove('animate-shield-block');
+      void badge.offsetWidth;
+      badge.classList.add('animate-shield-block');
+      setTimeout(() => overlay.classList.add('hidden'), 1280);
+    }
+
+    /* ============================================================================
+       5. 全域狀態與 App 控制器
+       ============================================================================ */
+    const State = {
+      penaltyAmount: 100,    // 預設答錯扣 100 分（老師控台可切 100 / 200）
+      questionSeconds: 20,   // 預設答題 20 秒（可切 15 / 20 / 30）
+      peekFate: false,       // 老師專用：盤面角落顯示命運盲盒微標記
+      teams: [],
+      boardDone: {},
+      fateMap: {},
+      activeTurnTeamId: null,
+      wheelPickedHistory: new Set()
+    };
+
+    const App = {
+      init() {
+        Confetti.init();
+        this.initTeams();
+        this.assignRandomFateCards();
+        this.renderTeacherBank();
+        this.updateRuleIndicators();
+        Arena.renderAll();
+      },
+
+      initTeams() {
+        State.teams = TEAM_PROFILES.map((prof, idx) => ({
+          id: idx + 1,
+          name: prof.name,
+          badgeBg: prof.badgeBg,
+          border: prof.border,
+          score: 0,
+          streak: 0,
+          shield: false
+        }));
+      },
+
+      // 點擊開場遮罩按鈕：解鎖瀏覽器音效並立即播放選題大廳曲
+      startCompetition() {
+        AudioEngine.init();
+        AudioEngine.playTeamEnter();
+        AudioEngine.setMusicMode('lobby');
+        document.getElementById('start-overlay').classList.add('hidden');
+        showToast('🎬 比賽開始！請點選組別或啟動「命運輪盤抽組」上台！', 'info');
+      },
+
+      toggleBGM() {
+        AudioEngine.init();
+        const next = !AudioEngine.bgmEnabled;
+        AudioEngine.setBGM(next);
+        document.getElementById('bgm-icon').textContent = next ? '🎵' : '🔇';
+        document.getElementById('bgm-label').textContent = next ? '比賽音樂開' : '比賽音樂關';
+        showToast(next ? '🎵 比賽背景音樂已開啟' : '🔇 比賽背景音樂已靜音');
+      },
+
+      toggleSFX() {
+        AudioEngine.init();
+        const next = !AudioEngine.sfxEnabled;
+        AudioEngine.setSFX(next);
+        document.getElementById('sfx-icon').textContent = next ? '🔊' : '🔈';
+        document.getElementById('sfx-label').textContent = next ? '音效開' : '音效關';
+        if (next) AudioEngine.playClick();
+        showToast(next ? '🔊 互動音效已開啟' : '🔈 互動音效已靜音');
+      },
+
+      setVolume(val) {
+        AudioEngine.init();
+        AudioEngine.setMasterVolume(Number(val) / 100);
+      },
+
+      // 隨機把 4 張命運盲盒藏在 16 題之中
+      assignRandomFateCards() {
+        State.fateMap = {};
+        const ids = BOARD_QUESTIONS.map(q => q.id);
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+        FATE_CARDS.forEach((card, idx) => {
+          State.fateMap[ids[idx]] = card;
+        });
+        this.renderTeacherFatePreview();
+      },
+
+      setPenaltyAmount(amount) {
+        AudioEngine.playClick();
+        State.penaltyAmount = amount;
+        this.updateRuleIndicators();
+        showToast(`⚡ 已切換為：答對 +200 分 ｜ 答錯 -${amount} 分`, 'warn');
+      },
+
+      setQuestionSeconds(sec) {
+        AudioEngine.playClick();
+        State.questionSeconds = sec;
+        this.updateRuleIndicators();
+        showToast(`⏱️ 答題倒數秒數已設定為 ${sec} 秒`, 'info');
+      },
+
+      updateRuleIndicators() {
+        const p = State.penaltyAmount;
+        document.getElementById('header-rule-banner').textContent = `答對 +200 分 ｜ 答錯 -${p} 分 ｜ 8 組巔峰對決`;
+        document.getElementById('top-penalty-pill').textContent = `答對 +200 ｜ 答錯 -${p}`;
+
+        // 更新老師控台按鈕樣式
+        [100, 200].forEach(val => {
+          const btn = document.getElementById(`btn-pen-${val}`);
+          if (!btn) return;
+          btn.className = val === p
+            ? 'btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-court-500 text-white border-2 border-gold-300'
+            : 'btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-arena-800 text-slate-300 border-2 border-slate-600';
+        });
+        [15, 20, 30].forEach(sec => {
+          const btn = document.getElementById(`btn-sec-${sec}`);
+          if (!btn) return;
+          btn.className = sec === State.questionSeconds
+            ? 'btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-electric-500 text-white border-2 border-sky-200'
+            : 'btn-pro px-4 py-2.5 rounded-xl font-black text-sm bg-arena-800 text-slate-300 border-2 border-slate-600';
+        });
+      },
+
+      openTeacherModal() {
+        AudioEngine.playClick();
+        this.cancelResetConfirm();
+        this.renderTeacherFatePreview();
+        this.renderTeacherBank();
+        document.getElementById('modal-teacher').classList.remove('hidden');
+      },
+
+      closeTeacherModal() {
+        AudioEngine.playClick();
+        document.getElementById('modal-teacher').classList.add('hidden');
+      },
+
+      togglePeekFate() {
+        AudioEngine.playClick();
+        State.peekFate = !State.peekFate;
+        const btn = document.getElementById('btn-peek-fate');
+        if (btn) {
+          btn.textContent = State.peekFate ? '👁️ 盤面顯示微標記：開' : '👁️ 盤面顯示微標記：關';
+          btn.className = State.peekFate
+            ? 'btn-pro px-3.5 py-1.5 rounded-xl bg-gold-400 text-arena-950 border border-gold-200 text-xs font-black'
+            : 'btn-pro px-3.5 py-1.5 rounded-xl bg-arena-800 border border-gold-400/50 text-xs font-black text-gold-200';
+        }
+        Arena.renderBoard();
+      },
+
+      openResetModal() {
+        AudioEngine.playClick();
+        document.getElementById('modal-reset-choice').classList.remove('hidden');
+      },
+
+      closeResetModal() {
+        AudioEngine.playClick();
+        document.getElementById('modal-reset-choice').classList.add('hidden');
+      },
+
+      // 只重置全部題目（保留各組分數、連勝與防護罩）
+      resetQuestionsOnly(closeModals = true) {
+        AudioEngine.playReset();
+        State.boardDone = {};
+        this.assignRandomFateCards();
+        Arena.renderAll();
+        this.renderTeacherBank();
+        if (closeModals) {
+          this.closeResetModal();
+          FinalBattle.close();
+        }
+        this.closeTeacherModal();
+        AudioEngine.setMusicMode('lobby');
+        showToast('🔄 全部 16 題已重置為未作答，各組分數已保留！', 'success');
+      },
+
+      switchTeacherTab(tab) {
+        AudioEngine.playClick();
+        const isSet = tab === 'settings';
+        document.getElementById('teacher-tab-settings').classList.toggle('hidden', !isSet);
+        document.getElementById('teacher-tab-bank').classList.toggle('hidden', isSet);
+
+        const bS = document.getElementById('tab-btn-settings');
+        const bB = document.getElementById('tab-btn-bank');
+        bS.className = isSet
+          ? 'px-4 py-2 rounded-xl bg-gold-400 text-arena-950 font-black text-sm'
+          : 'px-4 py-2 rounded-xl bg-arena-800 text-slate-200 font-black text-sm border border-slate-600';
+        bB.className = !isSet
+          ? 'px-4 py-2 rounded-xl bg-gold-400 text-arena-950 font-black text-sm'
+          : 'px-4 py-2 rounded-xl bg-arena-800 text-slate-200 font-black text-sm border border-slate-600';
+      },
+
+      renderTeacherFatePreview() {
+        const box = document.getElementById('teacher-fate-preview');
+        if (!box) return;
+        box.innerHTML = Object.entries(State.fateMap).map(([qId, card]) => {
+          const q = BOARD_QUESTIONS.find(item => item.id === qId);
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl bg-arena-900 border border-gold-500/40 flex items-center justify-between gap-2">
+              <span class="font-black text-gold-300">${card.icon} ${card.title}</span>
+              <span class="text-xs font-bold text-sky-200 bg-arena-800 px-2.5 py-1 rounded-lg">${q.catName}・第 ${q.row} 格</span>
+            </div>
+          `;
+        }).join('');
+      },
+
+      renderTeacherBank() {
+        const container = document.getElementById('teacher-tab-bank');
+        let html = '';
+
+        CATEGORIES.forEach(cat => {
+          const qs = BOARD_QUESTIONS.filter(q => q.catId === cat.id);
+          html += `
+            <div class="rounded-2xl bg-arena-950/75 border border-slate-700 p-4">
+              <h4 class="text-lg font-black text-gold-300 mb-3">${cat.icon} ${cat.name}（${cat.sub}）</h4>
+              <div class="space-y-3">
+                ${qs.map(q => {
+                  const isDone = Boolean(State.boardDone[q.id]);
+                  return `
+                  <div class="rounded-xl bg-arena-900/90 border border-slate-700/80 p-3.5">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                      <div class="flex items-start gap-2">
+                        <span class="shrink-0 px-2.5 py-0.5 rounded-lg bg-gold-400/20 text-gold-300 font-black text-xs">第 ${q.row} 格・200分</span>
+                        <div class="font-bold text-white text-sm sm:text-base">${q.question}</div>
+                      </div>
+                      ${isDone ? `<button onclick="Arena.resetSingleQuestion('${q.id}'); App.renderTeacherBank();" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs">🔄 重置此題</button>` : ''}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm mb-2">
+                      ${q.options.map((opt, idx) => `
+                        <div class="px-2.5 py-1.5 rounded-lg ${idx === q.answer ? 'bg-emerald-900/60 border border-emerald-400 text-emerald-200 font-black' : 'bg-arena-950/60 text-slate-400'}">
+                          ${LETTERS[idx]}. ${opt} ${idx === q.answer ? '✅' : ''}
+                        </div>
+                      `).join('')}
+                    </div>
+                    <div class="text-xs sm:text-sm text-sky-200 bg-sky-950/40 rounded-lg px-3 py-2 border border-sky-500/25">
+                      <strong>💡 解析：</strong>${q.explain}
+                    </div>
+                  </div>
+                `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="rounded-2xl bg-gradient-to-b from-amber-950/50 to-arena-950 border-2 border-gold-400/65 p-4">
+            <h4 class="text-lg font-black text-gold-300 mb-3">🏆 第 17 題：王牌終極押分題</h4>
+            <div class="font-bold text-white text-sm sm:text-base mb-2.5">${FINAL_QUESTION.question}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm mb-2.5">
+              ${FINAL_QUESTION.options.map((opt, idx) => `
+                <div class="px-2.5 py-1.5 rounded-lg ${idx === FINAL_QUESTION.answer ? 'bg-emerald-900/60 border border-emerald-400 text-emerald-200 font-black' : 'bg-arena-950/60 text-slate-400'}">
+                  ${LETTERS[idx]}. ${opt} ${idx === FINAL_QUESTION.answer ? '✅' : ''}
+                </div>
+              `).join('')}
+            </div>
+            <div class="text-xs sm:text-sm text-gold-200 bg-gold-500/15 rounded-lg px-3 py-2 border border-gold-400/30">
+              <strong>💡 解析：</strong>${FINAL_QUESTION.explain}
+            </div>
+          </div>
+        `;
+        container.innerHTML = html;
+      },
+
+      askResetConfirm() {
+        AudioEngine.playClick();
+        document.getElementById('btn-reset-step1').classList.add('hidden');
+        document.getElementById('btn-reset-step2').classList.remove('hidden');
+      },
+
+      cancelResetConfirm() {
+        document.getElementById('btn-reset-step1').classList.remove('hidden');
+        document.getElementById('btn-reset-step2').classList.add('hidden');
+      },
+
+      resetArenaAll(closeFinal = false) {
+        AudioEngine.playReset();
+        State.teams.forEach(t => {
+          t.score = 0;
+          t.streak = 0;
+          t.shield = false;
+        });
+        State.boardDone = {};
+        State.activeTurnTeamId = null;
+        State.wheelPickedHistory.clear();
+        this.assignRandomFateCards();
+        Arena.renderAll();
+        this.renderTeacherBank();
+        this.cancelResetConfirm();
+        this.closeTeacherModal();
+        this.closeResetModal();
+        if (closeFinal) FinalBattle.close();
+        AudioEngine.setMusicMode('lobby');
+        showToast('♻️ 全場比賽已歸零重置，4 張隱藏命運盲盒已重新洗牌！', 'success');
+      }
+    };
+
+    /* ============================================================================
+       6. 大螢幕 8 組擂台賽控制器 Arena
+       ============================================================================ */
+    const Arena = {
+      renamingTeamId: null,
+      wheelSpinning: false,
+      wheelWinnerId: null,
+
+      activeQ: null,
+      activeFate: null,
+      selectedTeamId: null,
+      disabledOptions: new Set(),
+      lockedOutTeams: new Set(),
+      isBuzzInMode: false,
+      questionResolved: false,
+      shieldGrantedInThisQ: false,
+      timerInterval: null,
+      timeLeft: 20,
+      timerPaused: false,
+
+      renderAll() {
+        this.renderScoreboard();
+        this.renderBoard();
+        this.updateTurnIndicator();
+      },
+
+      getTeamRanks() {
+        const sortedScores = [...new Set(State.teams.map(t => t.score))].sort((a, b) => b - a);
+        const map = {};
+        State.teams.forEach(t => {
+          map[t.id] = sortedScores.indexOf(t.score) + 1;
+        });
+        return map;
+      },
+
+      // 渲染 8 組即時戰隊計分板（點擊整張卡片即可套上聚光燈指定答題組）
+      renderScoreboard() {
+        const grid = document.getElementById('scoreboard-grid');
+        const ranks = this.getTeamRanks();
+        const maxScore = Math.max(...State.teams.map(t => t.score));
+
+        grid.innerHTML = State.teams.map(team => {
+          const isLeader = maxScore > 0 && team.score === maxScore;
+          const isTurn = State.activeTurnTeamId === team.id;
+          const rank = ranks[team.id];
+
+          return `
+            <div onclick="Arena.selectTurnTeam(${team.id})" class="cursor-pointer rounded-2xl p-2 sm:p-2.5 transition-all relative flex flex-col justify-between
+              ${isLeader ? 'leader-card bg-gradient-to-b from-amber-900/65 to-arena-900 border-2' : `bg-arena-900/92 border-2 ${team.border}`}
+              ${isTurn ? 'spotlight-team' : ''}">
+
+              <!-- 頂部：代表色組號、名次、皇冠、連勝、防護罩 -->
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded-md text-[11px] font-black text-white ${team.badgeBg} shadow">第${team.id}組</span>
+                  <span class="text-[11px] font-black text-slate-300">#${rank}</span>
+                  ${isLeader ? '<span class="text-sm" title="目前領先">👑</span>' : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  ${team.streak >= 2 ? `<span class="px-1.5 py-0.5 rounded-md bg-court-600 text-white font-black text-[10px]" title="連勝中">🔥×${team.streak}</span>` : ''}
+                  ${team.shield ? `<span class="px-1 py-0.5 rounded-md bg-sky-500/35 border border-sky-300 text-sky-100 text-[10px]" title="黃金防護罩">🛡️</span>` : ''}
+                </div>
+              </div>
+
+              <!-- 隊名（點擊僅觸發改名，不冒泡） -->
+              <button onclick="event.stopPropagation(); Arena.openRenameModal(${team.id})" class="text-left group w-full mb-1 focus:outline-none" title="點擊修改隊名">
+                <div class="text-xs sm:text-sm font-black text-white group-hover:text-gold-300 truncate transition-colors">
+                  ${team.name} ✎
+                </div>
+              </button>
+
+              <!-- 分數與老師快速微調 +/-50 -->
+              <div class="flex items-center justify-between gap-1 pt-1 border-t border-slate-700/60" onclick="event.stopPropagation()">
+                <button onclick="Arena.adjustScore(${team.id}, -50)" class="w-6 h-6 rounded-lg bg-arena-800 hover:bg-red-800 text-slate-200 font-black text-sm flex items-center justify-center" title="扣 50 分">−</button>
+                <div class="font-display font-black text-lg sm:text-xl ${team.score < 0 ? 'text-red-400' : isLeader ? 'text-gold-300' : 'text-white'}">
+                  ${team.score}
+                </div>
+                <button onclick="Arena.adjustScore(${team.id}, 50)" class="w-6 h-6 rounded-lg bg-arena-800 hover:bg-emerald-700 text-slate-200 font-black text-sm flex items-center justify-center" title="加 50 分">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      // 指定當前上台答題組（點擊戰隊卡套上發光聚光燈）
+      selectTurnTeam(teamId) {
+        AudioEngine.playClick();
+        State.activeTurnTeamId = teamId;
+        this.renderScoreboard();
+        this.updateTurnIndicator();
+        const t = State.teams.find(x => x.id === teamId);
+        if (t) {
+          showToast(`🎤 已指定「第 ${t.id} 組 ${t.name}」為當前答題組！`, 'info');
+        }
+      },
+
+      // 更新上方控制列的「當前答題組」文字顯示
+      updateTurnIndicator() {
+        const label = document.getElementById('arena-current-team-label');
+        if (!label) return;
+        if (State.activeTurnTeamId) {
+          const t = State.teams.find(x => x.id === State.activeTurnTeamId);
+          label.textContent = t ? `第 ${t.id} 組 ${t.name}` : '請點選下方任一組別或抽輪盤';
+        } else {
+          label.textContent = '請點選下方任一組別或抽輪盤';
+        }
+      },
+
+      // 老師於計分板上快速手動加減分（+/-50）
+      adjustScore(teamId, delta) {
+        AudioEngine.playClick();
+        const t = State.teams.find(x => x.id === teamId);
+        if (!t) return;
+        t.score += delta;
+        this.renderScoreboard();
+        showToast(`${delta > 0 ? '➕' : '➖'} 第 ${t.id} 組「${t.name}」${delta > 0 ? '+' : ''}${delta} 分（目前 ${t.score} 分）`, delta > 0 ? 'success' : 'warn');
+      },
+
+      // 渲染 4×4 盤面（全部統一 200 分，已完成格支援單題一鍵重置）
+      renderBoard() {
+        const grid = document.getElementById('arena-board-grid');
+        let html = '';
+
+        for (let row = 1; row <= 4; row++) {
+          CATEGORIES.forEach(cat => {
+            const q = BOARD_QUESTIONS.find(item => item.catId === cat.id && item.row === row);
+            const doneInfo = State.boardDone[q.id];
+            const isDone = Boolean(doneInfo);
+            const fateCard = State.fateMap[q.id];
+
+            if (isDone) {
+              const winner = doneInfo.winnerTeamId ? State.teams.find(t => t.id === doneInfo.winnerTeamId) : null;
+              html += `
+                <div onclick="Arena.openQuestion('${q.id}', true)" class="board-tile tile-done rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between min-h-[78px] sm:min-h-[92px] lg:min-h-[100px] text-center cursor-pointer hover:border-gold-400/55 transition-all">
+                  <div class="w-full flex items-center justify-between text-[11px] font-bold text-slate-400 px-1">
+                    <span>第 ${row} 關</span>
+                    <span class="text-emerald-400 font-black">✅ 已完成</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-black ${winner ? 'text-emerald-300' : 'text-slate-400'} truncate max-w-full my-0.5">
+                    ${winner ? `第${winner.id}組得分` : '已揭曉解析'}
+                  </div>
+                  <button onclick="event.stopPropagation(); Arena.resetSingleQuestion('${q.id}')" class="btn-pro w-full py-1 px-2 rounded-lg bg-arena-800 hover:bg-emerald-600 border border-emerald-400/45 text-emerald-200 hover:text-white font-black text-[11px] sm:text-xs transition-colors">
+                    🔄 重置此題
+                  </button>
+                </div>
+              `;
+            } else {
+              html += `
+                <button onclick="Arena.openQuestion('${q.id}', false)" class="board-tile rounded-2xl p-2 sm:p-3 flex flex-col items-center justify-center min-h-[78px] sm:min-h-[92px] lg:min-h-[100px] cursor-pointer relative">
+                  ${State.peekFate && fateCard ? `<span class="absolute top-1.5 right-2 text-xs opacity-70" title="教師提示：${fateCard.title}">${fateCard.icon}</span>` : ''}
+                  <div class="text-[11px] font-bold text-sky-300/80 mb-0.5">第 ${row} 關</div>
+                  <div class="font-display font-black text-2xl sm:text-3xl md:text-4xl text-gold-300 drop-shadow">200 <span class="text-sm sm:text-base font-sans text-gold-200">分</span></div>
+                </button>
+              `;
+            }
+          });
+        }
+
+        grid.innerHTML = html;
+        const doneCount = Object.keys(State.boardDone).length;
+        document.getElementById('arena-progress-count').textContent = doneCount;
+
+        // 16 題全部答完時顯示結算與重置提示橫幅
+        const allDoneBanner = document.getElementById('all-done-banner');
+        if (allDoneBanner) {
+          allDoneBanner.classList.toggle('hidden', doneCount < BOARD_QUESTIONS.length);
+        }
+      },
+
+      // 主盤面單題重置（恢復為未作答 200 分狀態）
+      resetSingleQuestion(qId) {
+        AudioEngine.playReset();
+        delete State.boardDone[qId];
+        this.renderBoard();
+        const q = BOARD_QUESTIONS.find(item => item.id === qId);
+        if (q) {
+          showToast(`🔄 已重置「${q.catName}・第 ${q.row} 關」，可以馬上再答一次！`, 'success');
+        }
+      },
+
+      // -------- 改名彈窗 --------
+      openRenameModal(teamId) {
+        AudioEngine.playClick();
+        this.renamingTeamId = teamId;
+        const t = State.teams.find(x => x.id === teamId);
+        document.getElementById('rename-subtitle').textContent = `請輸入第 ${teamId} 組的新戰隊名稱：`;
+        const input = document.getElementById('rename-input');
+        input.value = t.name;
+        document.getElementById('modal-rename').classList.remove('hidden');
+        setTimeout(() => input.focus(), 50);
+      },
+
+      closeRenameModal() {
+        AudioEngine.playClick();
+        document.getElementById('modal-rename').classList.add('hidden');
+      },
+
+      saveTeamName() {
+        AudioEngine.playClick();
+        const val = document.getElementById('rename-input').value.trim();
+        if (!val) {
+          showToast('請輸入戰隊名稱！', 'warn');
+          return;
+        }
+        const t = State.teams.find(x => x.id === this.renamingTeamId);
+        if (t) t.name = val;
+        this.closeRenameModal();
+        this.renderScoreboard();
+        this.updateTurnIndicator();
+        showToast(`✅ 第 ${t.id} 組已更名為「${t.name}」`, 'success');
+      },
+
+      // -------- 🎲 命運輪盤抽組（支援本輪不重複） --------
+      openWheelModal() {
+        AudioEngine.playClick();
+        this.wheelSpinning = false;
+        this.wheelWinnerId = null;
+        document.getElementById('wheel-result-banner').classList.add('hidden');
+        document.getElementById('btn-wheel-confirm').classList.add('hidden');
+        document.getElementById('btn-wheel-spin').disabled = false;
+        document.getElementById('btn-wheel-spin').textContent = '🎲 啟動命運輪盤！';
+        this.renderWheelGrid();
+        document.getElementById('modal-wheel').classList.remove('hidden');
+      },
+
+      renderWheelGrid() {
+        const noRepeat = document.getElementById('wheel-no-repeat').checked;
+        const grid = document.getElementById('wheel-grid');
+        grid.innerHTML = State.teams.map(t => {
+          const used = noRepeat && State.wheelPickedHistory.has(t.id);
+          return `
+            <div id="wheel-slot-${t.id}" class="rounded-2xl p-3.5 border-2 text-center transition-all duration-100
+              ${used ? 'bg-arena-950/50 border-slate-800 text-slate-500 opacity-50' : 'bg-arena-900 border-slate-700 text-white'}">
+              <div class="inline-block px-2 py-0.5 rounded-md text-xs font-black text-white ${t.badgeBg} mb-1">第 ${t.id} 組</div>
+              <div class="text-sm sm:text-base font-black truncate">${t.name}</div>
+              ${used ? '<div class="text-[11px] font-bold text-emerald-400 mt-0.5">✓ 本輪已上台</div>' : ''}
+            </div>
+          `;
+        }).join('');
+      },
+
+      resetWheelHistory() {
+        AudioEngine.playClick();
+        State.wheelPickedHistory.clear();
+        this.renderWheelGrid();
+        showToast('↺ 已重置本輪上台紀錄，全部 8 組皆可抽中！', 'info');
+      },
+
+      closeWheelModal() {
+        if (this.wheelSpinning) return;
+        AudioEngine.playClick();
+        document.getElementById('modal-wheel').classList.add('hidden');
+      },
+
+      spinWheel() {
+        if (this.wheelSpinning) return;
+        const noRepeat = document.getElementById('wheel-no-repeat').checked;
+        let candidates = State.teams.map(t => t.id);
+
+        if (noRepeat) {
+          const remaining = candidates.filter(id => !State.wheelPickedHistory.has(id));
+          if (remaining.length === 0) {
+            State.wheelPickedHistory.clear();
+            this.renderWheelGrid();
+            showToast('🔄 8 組皆已上台完畢，自動展開全新一輪抽籤！', 'info');
+          } else {
+            candidates = remaining;
+          }
+        }
+
+        this.wheelSpinning = true;
+        document.getElementById('wheel-result-banner').classList.add('hidden');
+        document.getElementById('btn-wheel-confirm').classList.add('hidden');
+        document.getElementById('btn-wheel-spin').disabled = true;
+
+        const targetId = candidates[Math.floor(Math.random() * candidates.length)];
+        const totalSteps = 22 + Math.floor(Math.random() * 6);
+        let step = 0;
+
+        const runStep = () => {
+          for (let i = 1; i <= 8; i++) {
+            const el = document.getElementById(`wheel-slot-${i}`);
+            if (el) el.classList.remove('wheel-slot-active');
+          }
+
+          const isLast = step === totalSteps;
+          const activeId = isLast ? targetId : candidates[step % candidates.length];
+          const activeEl = document.getElementById(`wheel-slot-${activeId}`);
+          if (activeEl) activeEl.classList.add('wheel-slot-active');
+
+          AudioEngine.playWheelTick(step);
+          step++;
+
+          if (!isLast) {
+            const progress = step / totalSteps;
+            const delay = 55 + Math.pow(progress, 2.5) * 260;
+            setTimeout(runStep, delay);
+          } else {
+            this.wheelSpinning = false;
+            this.wheelWinnerId = targetId;
+            if (noRepeat) State.wheelPickedHistory.add(targetId);
+
+            const winTeam = State.teams.find(t => t.id === targetId);
+            AudioEngine.playTeamEnter();
+            Confetti.burst(55);
+            document.getElementById('wheel-winner-name').textContent = `第 ${winTeam.id} 組 ${winTeam.name}`;
+            document.getElementById('wheel-result-banner').classList.remove('hidden');
+            document.getElementById('btn-wheel-confirm').classList.remove('hidden');
+            document.getElementById('btn-wheel-spin').disabled = false;
+            document.getElementById('btn-wheel-spin').textContent = '🔄 再抽一次';
+          }
+        };
+
+        runStep();
+      },
+
+      confirmWheelWinner() {
+        if (!this.wheelWinnerId) return;
+        AudioEngine.playClick();
+        State.activeTurnTeamId = this.wheelWinnerId;
+        this.closeWheelModal();
+        this.renderScoreboard();
+        this.updateTurnIndicator();
+        const t = State.teams.find(x => x.id === this.wheelWinnerId);
+        showToast(`🎤 請「第 ${t.id} 組 ${t.name}」上台挑選 200 分題目！`, 'info');
+      },
+
+      // -------- 點開盤面題目（檢查隱藏命運盲盒 + 切換緊張音樂） --------
+      openQuestion(qId, isReview) {
+        const q = BOARD_QUESTIONS.find(item => item.id === qId);
+        if (!q) return;
+
+        this.activeQ = q;
+        this.activeFate = !isReview ? (State.fateMap[qId] || null) : null;
+        this.disabledOptions = new Set();
+        this.lockedOutTeams = new Set();
+        this.isBuzzInMode = false;
+        this.questionResolved = isReview;
+        this.shieldGrantedInThisQ = false;
+        this.selectedTeamId = isReview ? null : State.activeTurnTeamId;
+
+        if (!isReview) {
+          AudioEngine.setMusicMode('tension');
+        }
+
+        if (!isReview && this.activeFate) {
+          // 黃金防護罩：點開盲盒時若已有當前答題組，立即給予防護罩
+          if (this.activeFate.type === 'shield' && this.selectedTeamId) {
+            const t = State.teams.find(x => x.id === this.selectedTeamId);
+            if (t) {
+              t.shield = true;
+              this.shieldGrantedInThisQ = true;
+              this.renderScoreboard();
+            }
+          }
+
+          AudioEngine.playFateReveal();
+          document.getElementById('fate-icon').textContent = this.activeFate.icon;
+          document.getElementById('fate-title').textContent = this.activeFate.title;
+          document.getElementById('fate-desc').textContent = this.activeFate.desc;
+          const cardEl = document.getElementById('fate-card-inner');
+          cardEl.classList.remove('animate-fate');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('animate-fate');
+          document.getElementById('modal-fate').classList.remove('hidden');
+        } else {
+          AudioEngine.playClick();
+          this.showQuestionModal(isReview);
+        }
+      },
+
+      proceedFromFateToQuestion() {
+        AudioEngine.playClick();
+        document.getElementById('modal-fate').classList.add('hidden');
+        if (this.activeFate && this.activeFate.type === 'shield' && this.shieldGrantedInThisQ) {
+          const t = State.teams.find(x => x.id === this.selectedTeamId);
+          showToast(`🛡️ 第 ${t.id} 組「${t.name}」已立即裝備黃金防護罩！`, 'success');
+        }
+        this.showQuestionModal(false);
+      },
+
+      showQuestionModal(isReview) {
+        const q = this.activeQ;
+        const winPts = (this.activeFate && this.activeFate.type === 'double') ? 400 : 200;
+
+        document.getElementById('q-cat-badge').textContent = q.catName;
+        document.getElementById('q-rule-badge').textContent = `答對 +${winPts} ｜ 答錯 -${State.penaltyAmount}`;
+        document.getElementById('q-text').textContent = q.question;
+
+        const fateBadge = document.getElementById('q-fate-badge');
+        if (this.activeFate) {
+          fateBadge.textContent = this.activeFate.short;
+          fateBadge.classList.remove('hidden');
+        } else {
+          fateBadge.classList.add('hidden');
+        }
+
+        document.getElementById('q-buzz-badge').classList.add('hidden');
+        document.getElementById('q-wrong-actions').classList.add('hidden');
+        document.getElementById('q-fate-action-box').classList.add('hidden');
+        document.getElementById('q-explain-box').classList.add('hidden');
+        document.getElementById('q-locked-teams-hint').classList.add('hidden');
+        document.getElementById('q-team-select-prompt').textContent = isReview
+          ? '📖 題目解析回顧模式：'
+          : '👉 請確認「目前作答組別」（點選組別後即可點選答案）：';
+
+        this.renderQuestionTeamSelector();
+        this.renderQuestionOptions(isReview);
+
+        if (isReview) {
+          this.stopQuestionTimer();
+          document.getElementById('q-timer-display').textContent = '--';
+          document.getElementById('q-result-headline').textContent = '📖 題目回顧（已完成）';
+          document.getElementById('q-result-points').textContent = `正解：${LETTERS[q.answer]}`;
+          document.getElementById('q-explain-text').textContent = q.explain;
+          document.getElementById('q-explain-box').classList.remove('hidden');
+        } else {
+          this.resetQuestionTimer(State.questionSeconds);
+        }
+
+        document.getElementById('modal-question').classList.remove('hidden');
+      },
+
+      renderQuestionTeamSelector() {
+        const container = document.getElementById('q-team-selector');
+        container.innerHTML = State.teams.map(t => {
+          const isLocked = this.lockedOutTeams.has(t.id);
+          const isSelected = this.selectedTeamId === t.id && !isLocked;
+
+          return `
+            <button onclick="Arena.selectAnsweringTeam(${t.id})" ${isLocked || this.questionResolved ? 'disabled' : ''}
+              class="btn-pro rounded-xl px-2 py-2 text-center border-2 transition-all
+              ${isLocked ? 'bg-arena-950/50 border-slate-800 text-slate-600 line-through opacity-45 cursor-not-allowed' :
+                isSelected ? 'bg-gradient-to-b from-gold-400 to-court-500 border-white text-arena-950 font-black shadow-lg scale-[1.04]' :
+                'bg-arena-900 border-slate-700 hover:border-gold-400/75 text-slate-200 font-bold'}">
+              <div class="text-[11px] leading-none font-black">第${t.id}組 ${t.shield ? '🛡️' : ''}</div>
+              <div class="text-xs truncate mt-0.5">${t.name}</div>
+            </button>
+          `;
+        }).join('');
+      },
+
+      selectAnsweringTeam(teamId) {
+        if (this.lockedOutTeams.has(teamId) || this.questionResolved) return;
+        AudioEngine.playClick();
+        this.selectedTeamId = teamId;
+
+        // 若為黃金防護罩盲盒且尚未發放，選定組別時立即發放
+        if (this.activeFate && this.activeFate.type === 'shield' && !this.shieldGrantedInThisQ && !this.isBuzzInMode) {
+          const t = State.teams.find(x => x.id === teamId);
+          if (t) {
+            t.shield = true;
+            this.shieldGrantedInThisQ = true;
+            this.renderScoreboard();
+            showToast(`🛡️ 第 ${t.id} 組「${t.name}」立即獲得黃金防護罩！`, 'success');
+          }
+        }
+
+        this.renderQuestionTeamSelector();
+        if (this.isBuzzInMode) {
+          const t = State.teams.find(x => x.id === teamId);
+          showToast(`⚡ 第 ${t.id} 組「${t.name}」搶答鎖定！請立即作答！`, 'warn');
+          document.getElementById('q-wrong-actions').classList.add('hidden');
+        }
+      },
+
+      renderQuestionOptions(revealCorrect = false) {
+        const grid = document.getElementById('q-options-grid');
+        const q = this.activeQ;
+
+        grid.innerHTML = q.options.map((opt, idx) => {
+          const isDisabled = this.disabledOptions.has(idx);
+          const isCorrect = idx === q.answer;
+
+          let cls = 'bg-arena-900/95 hover:bg-arena-800 border-gold-500/45 hover:border-gold-300 text-white';
+          let badgeCls = 'bg-arena-800 text-gold-300 border-gold-500/45';
+          let iconSuffix = '';
+
+          if (revealCorrect && isCorrect) {
+            cls = 'bg-emerald-900/80 border-emerald-400 text-white ring-2 ring-emerald-300';
+            badgeCls = 'bg-emerald-400 text-arena-950 border-emerald-200';
+            iconSuffix = '<span class="ml-auto text-2xl">✅</span>';
+          } else if (isDisabled) {
+            cls = 'bg-arena-950/60 border-slate-800 text-slate-500 line-through opacity-50 cursor-not-allowed';
+            badgeCls = 'bg-slate-800 text-slate-500 border-slate-700';
+            iconSuffix = '<span class="ml-auto text-xl">❌</span>';
+          }
+
+          return `
+            <button id="q-opt-${idx}" onclick="Arena.submitArenaOption(${idx})" ${isDisabled || this.questionResolved ? 'disabled' : ''}
+              class="btn-pro rounded-2xl p-4 sm:p-5 border-2 text-left flex items-center gap-3.5 transition-all ${cls}">
+              <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl border font-display font-black text-xl flex items-center justify-center ${badgeCls}">
+                ${LETTERS[idx]}
+              </span>
+              <span class="font-bold text-base sm:text-xl leading-snug">${opt}</span>
+              ${iconSuffix}
+            </button>
+          `;
+        }).join('');
+      },
+
+      // -------- 倒數計時器（最後 5 秒急促心跳滴答聲） --------
+      resetQuestionTimer(seconds = State.questionSeconds) {
+        this.stopQuestionTimer();
+        this.timeLeft = seconds;
+        this.timerPaused = false;
+        this.updateQuestionTimerUI();
+        document.getElementById('q-timer-toggle').textContent = '⏸ 暫停';
+
+        this.timerInterval = setInterval(() => {
+          if (this.timerPaused || this.questionResolved) return;
+          this.timeLeft--;
+          if (this.timeLeft > 0) {
+            AudioEngine.playTimerTick(this.timeLeft <= 5);
+            this.updateQuestionTimerUI();
+          } else {
+            this.timeLeft = 0;
+            this.updateQuestionTimerUI();
+            this.stopQuestionTimer();
+            AudioEngine.playWrong();
+            showToast('⏰ 時間到！請立刻作答或開放他組搶答！', 'warn');
+          }
+        }, 1000);
+      },
+
+      toggleQuestionTimer() {
+        if (this.questionResolved) return;
+        AudioEngine.playClick();
+        this.timerPaused = !this.timerPaused;
+        document.getElementById('q-timer-toggle').textContent = this.timerPaused ? '▶ 繼續' : '⏸ 暫停';
+      },
+
+      stopQuestionTimer() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+        const pill = document.getElementById('q-timer-pill');
+        if (pill) pill.classList.remove('timer-urgent');
+      },
+
+      updateQuestionTimerUI() {
+        const display = document.getElementById('q-timer-display');
+        const pill = document.getElementById('q-timer-pill');
+        display.textContent = this.timeLeft;
+        if (this.timeLeft <= 5 && this.timeLeft > 0) {
+          pill.classList.add('timer-urgent');
+          display.classList.remove('text-gold-300');
+          display.classList.add('text-red-300');
+        } else {
+          pill.classList.remove('timer-urgent');
+          display.classList.add('text-gold-300');
+          display.classList.remove('text-red-300');
+        }
+      },
+
+      // -------- 提交答題（答對 +200 / 雙倍 +400；答錯必扣分或碎盾格擋） --------
+      submitArenaOption(optIdx) {
+        if (this.questionResolved || this.disabledOptions.has(optIdx)) return;
+
+        if (!this.selectedTeamId) {
+          AudioEngine.playWrong();
+          showToast('👆 請先在上方點選「目前作答組別（第 1～8 組）」！', 'warn');
+          return;
+        }
+
+        const q = this.activeQ;
+        const team = State.teams.find(t => t.id === this.selectedTeamId);
+
+        if (optIdx === q.answer) {
+          // ===== 答對！ =====
+          this.questionResolved = true;
+          this.stopQuestionTimer();
+          AudioEngine.playCorrect();
+          Confetti.burst(85);
+
+          let earned = 200;
+          let extraNotes = [];
+          team.streak += 1;
+
+          let needManualSteal = false;
+          if (this.activeFate) {
+            if (this.activeFate.type === 'double') {
+              earned = 400;
+              extraNotes.push('🔥 雙倍狂飆發動！本題直接獲得 400 分！');
+            } else if (this.activeFate.type === 'steal') {
+              needManualSteal = true;
+              extraNotes.push('⚡ 巨星劫分卡發動！請在下方指定任一組別扣 100 分！');
+              this.showStealTargetUI(team);
+            } else if (this.activeFate.type === 'share') {
+              // 全場最低分組別也加 100 分
+              const minScore = Math.min(...State.teams.map(t => t.score));
+              const lowestTeams = State.teams.filter(t => t.score === minScore);
+              lowestTeams.forEach(lt => { lt.score += 100; });
+              const names = lowestTeams.map(lt => `第${lt.id}組`).join('、');
+              extraNotes.push(`🎁 全場幸運分紅！目前最低分組別（${names}）也一起 +100 分！`);
+            }
+          }
+
+          team.score += earned;
+          State.boardDone[q.id] = { winnerTeamId: team.id };
+
+          document.getElementById('q-wrong-actions').classList.add('hidden');
+          document.getElementById('q-buzz-badge').classList.add('hidden');
+          this.renderQuestionOptions(true);
+          this.renderQuestionTeamSelector();
+
+          document.getElementById('q-result-headline').textContent = `🎉 恭喜 第 ${team.id} 組「${team.name}」答對！`;
+          document.getElementById('q-result-points').textContent = `+${earned} 分${team.streak >= 2 ? ` (🔥${team.streak}連勝)` : ''}`;
+          document.getElementById('q-explain-text').innerHTML =
+            (extraNotes.length ? `<span class="block text-gold-300 font-black mb-1.5">${extraNotes.join(' ｜ ')}</span>` : '') +
+            q.explain;
+          document.getElementById('q-explain-box').classList.remove('hidden');
+          document.getElementById('q-btn-back-board').textContent = needManualSteal ? '✅ 指定劫分後回盤面' : '✅ 完成並回盤面';
+
+          this.renderScoreboard();
+          this.renderBoard();
+
+        } else {
+          // ===== 答錯必扣分（或觸發黃金防護罩碎盾抵銷） =====
+          this.disabledOptions.add(optIdx);
+          this.lockedOutTeams.add(team.id);
+          team.streak = 0;
+
+          let wrongMsg = '';
+          let subMsg = '';
+
+          if (team.shield) {
+            // 觸發黃金防護罩碎盾動畫與音效！
+            team.shield = false;
+            AudioEngine.playShieldBlock();
+            playShieldBlockVisual();
+            wrongMsg = `🛡️ 第 ${team.id} 組「${team.name}」答錯，但黃金防護罩成功格擋！`;
+            subMsg = '本次免扣分！防護罩已消耗。老師可按「⚡ 開放他組搶答」讓別組接手！';
+          } else {
+            // 立即扣分＋劇烈震動＋答錯蜂鳴
+            team.score -= State.penaltyAmount;
+            AudioEngine.playWrong();
+            const card = document.getElementById('q-modal-card');
+            card.classList.remove('animate-hard-shake');
+            void card.offsetWidth;
+            card.classList.add('animate-hard-shake');
+
+            wrongMsg = `❌ 第 ${team.id} 組「${team.name}」答錯，扣除 ${State.penaltyAmount} 分！`;
+            subMsg = `機會留給其他戰隊！點選「⚡ 開放他組搶答」可讓別組作答（答對 +200、答錯 -${State.penaltyAmount}）。`;
+          }
+
+          this.renderQuestionOptions(false);
+          this.selectedTeamId = null;
+          this.renderQuestionTeamSelector();
+          this.renderScoreboard();
+
+          document.getElementById('q-locked-teams-hint').classList.remove('hidden');
+          document.getElementById('q-wrong-msg').textContent = wrongMsg;
+          document.getElementById('q-wrong-sub').textContent = subMsg;
+          document.getElementById('q-wrong-actions').classList.remove('hidden');
+        }
+      },
+
+      // ⚡ 巨星劫分卡：指定任一組別扣 100 分
+      showStealTargetUI(winnerTeam) {
+        const box = document.getElementById('q-fate-action-box');
+        const btnGrid = document.getElementById('q-fate-action-buttons');
+        const others = State.teams.filter(t => t.id !== winnerTeam.id);
+
+        btnGrid.innerHTML = others.map(t => `
+          <button onclick="Arena.executeSteal(${t.id})"
+            class="btn-pro px-3 py-2.5 rounded-xl bg-arena-800 hover:bg-red-600 border border-gold-400/50 text-white font-black text-sm transition-colors">
+            第 ${t.id} 組 ${t.name} (${t.score}分)
+          </button>
+        `).join('');
+        box.classList.remove('hidden');
+      },
+
+      executeSteal(targetId) {
+        AudioEngine.playWrong();
+        const target = State.teams.find(t => t.id === targetId);
+        if (target) {
+          target.score -= 100;
+          showToast(`⚡ 巨星劫分卡生效！第 ${target.id} 組「${target.name}」扣除 100 分！`, 'warn');
+        }
+        document.getElementById('q-fate-action-box').classList.add('hidden');
+        document.getElementById('q-btn-back-board').textContent = '✅ 完成並回盤面';
+        this.renderScoreboard();
+      },
+
+      // 答題視窗內：立即重置本題（清空作答狀態、重新開始倒數計時，馬上再答一次）
+      resetCurrentQuestion() {
+        if (!this.activeQ) return;
+        AudioEngine.playReset();
+        delete State.boardDone[this.activeQ.id];
+        this.disabledOptions = new Set();
+        this.lockedOutTeams = new Set();
+        this.isBuzzInMode = false;
+        this.questionResolved = false;
+        this.selectedTeamId = State.activeTurnTeamId;
+
+        AudioEngine.setMusicMode('tension');
+        this.renderBoard();
+        this.showQuestionModal(false);
+        showToast('🔄 本題已重置！倒數重新開始，請重新作答！', 'success');
+      },
+
+      // 答題視窗內：退回盤面但將該題保持在「未作答」狀態
+      returnAndKeepUnanswered() {
+        if (this.activeQ) {
+          delete State.boardDone[this.activeQ.id];
+        }
+        AudioEngine.playReset();
+        this.stopQuestionTimer();
+        document.getElementById('modal-question').classList.add('hidden');
+        this.renderBoard();
+        AudioEngine.setMusicMode('lobby');
+        showToast('↩️ 已返回盤面，該題保持「未作答」狀態，隨時可再選！', 'info');
+      },
+
+      // ⚡ 開放他組搶答
+      activateBuzzIn() {
+        AudioEngine.playBuzzAlarm();
+        this.isBuzzInMode = true;
+        document.getElementById('q-buzz-badge').classList.remove('hidden');
+        document.getElementById('q-wrong-actions').classList.add('hidden');
+        document.getElementById('q-team-select-prompt').textContent = '⚡ 搶答開啟！請老師立刻點選搶答成功的組別作答：';
+        this.resetQuestionTimer(15);
+        showToast('⚡ 搶答警報響起！請他組舉手搶答！', 'warn');
+      },
+
+      // 直接公布解答
+      revealAnswerOnly() {
+        AudioEngine.playClick();
+        this.questionResolved = true;
+        this.stopQuestionTimer();
+        State.boardDone[this.activeQ.id] = { winnerTeamId: null };
+
+        document.getElementById('q-wrong-actions').classList.add('hidden');
+        document.getElementById('q-buzz-badge').classList.add('hidden');
+        this.renderQuestionOptions(true);
+        this.renderQuestionTeamSelector();
+
+        document.getElementById('q-result-headline').textContent = '👀 正解揭曉！';
+        document.getElementById('q-result-points').textContent = `正解：${LETTERS[this.activeQ.answer]}`;
+        document.getElementById('q-explain-text').textContent = this.activeQ.explain;
+        document.getElementById('q-explain-box').classList.remove('hidden');
+        this.renderBoard();
+      },
+
+      closeQuestionModal() {
+        AudioEngine.playClick();
+        this.stopQuestionTimer();
+        document.getElementById('modal-question').classList.add('hidden');
+        // 返回選題大廳時自動切回選題大廳曲
+        AudioEngine.setMusicMode('lobby');
+      }
+    };
+
+    /* ============================================================================
+       7. 王牌終極押分戰＆榮耀頒獎典禮（第 17 題）
+       ============================================================================ */
+    const FinalBattle = {
+      wagers: {},
+      correctTeams: new Set(),
+      timerInterval: null,
+      timeLeft: 30,
+      timerRunning: false,
+
+      openWagerModal() {
+        AudioEngine.playFateReveal();
+        this.wagers = {};
+        this.correctTeams = new Set();
+        this.stopTimer();
+
+        document.getElementById('final-step-wager').classList.remove('hidden');
+        document.getElementById('final-step-question').classList.add('hidden');
+        document.getElementById('final-step-podium').classList.add('hidden');
+
+        const grid = document.getElementById('final-wager-grid');
+        grid.innerHTML = State.teams.map(t => {
+          // 分數低於 200 分仍提供最高 200 分逆轉保底額度
+          const isGuaranteed = t.score < 200;
+          const maxBet = Math.max(200, t.score);
+          const defaultBet = Math.round((maxBet / 2) / 10) * 10;
+          this.wagers[t.id] = defaultBet;
+
+          return `
+            <div class="rounded-2xl bg-arena-950/90 border border-gold-500/45 p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-1.5">
+                <div>
+                  <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-black text-white ${t.badgeBg}">第 ${t.id} 組</span>
+                  <div class="text-sm font-black text-white truncate max-w-[135px] mt-0.5">${t.name}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] text-slate-400">目前總分</div>
+                  <div class="font-display font-black text-lg ${t.score < 0 ? 'text-red-400' : 'text-gold-300'}">${t.score}</div>
+                </div>
+              </div>
+
+              ${isGuaranteed ? '<div class="text-[11px] font-black text-emerald-300 bg-emerald-950/65 border border-emerald-500/40 rounded-lg px-2 py-1 mb-2">🎁 享最高 200 分逆轉保底額度！</div>' : ''}
+
+              <div class="my-1.5">
+                <div class="flex items-center justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-300">押注分數：</span>
+                  <span id="wager-val-${t.id}" class="font-display font-black text-lg text-court-400">${defaultBet}</span>
+                </div>
+                <input id="wager-slider-${t.id}" type="range" min="0" max="${maxBet}" step="10" value="${defaultBet}"
+                  oninput="FinalBattle.updateWager(${t.id}, this.value)" class="pro-slider w-full" />
+              </div>
+
+              <div class="grid grid-cols-3 gap-1 mt-1.5">
+                <button onclick="FinalBattle.setTeamWager(${t.id}, 0)" class="py-1 rounded-lg bg-arena-800 hover:bg-arena-700 text-[11px] font-bold text-slate-300">保守 0</button>
+                <button onclick="FinalBattle.setTeamWager(${t.id}, ${defaultBet})" class="py-1 rounded-lg bg-arena-800 hover:bg-arena-700 text-[11px] font-bold text-gold-300">半押</button>
+                <button onclick="FinalBattle.setTeamWager(${t.id}, ${maxBet})" class="py-1 rounded-lg bg-court-600/85 hover:bg-court-500 text-[11px] font-black text-white">滿押</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('modal-final').classList.remove('hidden');
+      },
+
+      updateWager(teamId, val) {
+        const num = parseInt(val, 10) || 0;
+        this.wagers[teamId] = num;
+        const label = document.getElementById(`wager-val-${teamId}`);
+        if (label) label.textContent = num;
+      },
+
+      setTeamWager(teamId, val) {
+        AudioEngine.playClick();
+        const slider = document.getElementById(`wager-slider-${teamId}`);
+        if (slider) slider.value = val;
+        this.updateWager(teamId, val);
+      },
+
+      setAllWagers(ratio) {
+        AudioEngine.playClick();
+        State.teams.forEach(t => {
+          const maxBet = Math.max(200, t.score);
+          const val = ratio === 1 ? maxBet : Math.round((maxBet * ratio) / 10) * 10;
+          this.setTeamWager(t.id, val);
+        });
+      },
+
+      goToQuestion() {
+        AudioEngine.playFateReveal();
+        AudioEngine.setMusicMode('tension');
+        document.getElementById('final-step-wager').classList.add('hidden');
+        document.getElementById('final-step-question').classList.remove('hidden');
+        document.getElementById('final-reveal-btn-wrap').classList.remove('hidden');
+        document.getElementById('final-grading-area').classList.add('hidden');
+
+        document.getElementById('final-q-text').textContent = FINAL_QUESTION.question;
+        document.getElementById('final-q-explain').textContent = FINAL_QUESTION.explain;
+        this.renderFinalOptions(false);
+
+        this.timeLeft = 30;
+        this.timerRunning = false;
+        document.getElementById('final-timer-display').textContent = '30';
+        document.getElementById('final-timer-btn').textContent = '▶ 開始倒數';
+        document.getElementById('final-timer-pill').classList.remove('timer-urgent');
+      },
+
+      renderFinalOptions(revealed) {
+        const grid = document.getElementById('final-q-options');
+        grid.innerHTML = FINAL_QUESTION.options.map((opt, idx) => {
+          const isAns = idx === FINAL_QUESTION.answer;
+          const cls = revealed && isAns
+            ? 'bg-emerald-900/80 border-emerald-400 text-white ring-2 ring-emerald-300'
+            : revealed
+              ? 'bg-arena-950/60 border-slate-800 text-slate-500 opacity-55'
+              : 'bg-arena-900 border-gold-500/45 text-white';
+
+          return `
+            <div class="rounded-2xl p-4 border-2 flex items-center gap-3 ${cls}">
+              <span class="shrink-0 w-10 h-10 rounded-xl font-display font-black text-xl flex items-center justify-center ${revealed && isAns ? 'bg-emerald-400 text-arena-950' : 'bg-arena-800 text-gold-300'}">
+                ${LETTERS[idx]}
+              </span>
+              <span class="font-bold text-base sm:text-lg leading-snug">${opt}</span>
+              ${revealed && isAns ? '<span class="ml-auto text-2xl">✅</span>' : ''}
+            </div>
+          `;
+        }).join('');
+      },
+
+      toggleTimer() {
+        AudioEngine.playClick();
+        if (this.timerRunning) {
+          this.stopTimer();
+          document.getElementById('final-timer-btn').textContent = '▶ 繼續倒數';
+        } else {
+          if (this.timeLeft <= 0) this.timeLeft = 30;
+          this.timerRunning = true;
+          document.getElementById('final-timer-btn').textContent = '⏸ 暫停';
+          this.timerInterval = setInterval(() => {
+            this.timeLeft--;
+            document.getElementById('final-timer-display').textContent = Math.max(0, this.timeLeft);
+            if (this.timeLeft > 0) {
+              AudioEngine.playTimerTick(this.timeLeft <= 5);
+              if (this.timeLeft <= 5) document.getElementById('final-timer-pill').classList.add('timer-urgent');
+            } else {
+              this.stopTimer();
+              AudioEngine.playWrong();
+              document.getElementById('final-timer-btn').textContent = '↺ 重設 30秒';
+              showToast('⏰ 時間到！請各組亮出你們的終極答案！', 'warn');
+            }
+          }, 1000);
+        }
+      },
+
+      stopTimer() {
+        this.timerRunning = false;
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+      },
+
+      revealFinalAnswer() {
+        this.stopTimer();
+        AudioEngine.playCorrect();
+        Confetti.burst(65);
+        this.renderFinalOptions(true);
+        document.getElementById('final-reveal-btn-wrap').classList.add('hidden');
+        document.getElementById('final-grading-area').classList.remove('hidden');
+        this.renderCheckGrid();
+      },
+
+      renderCheckGrid() {
+        const grid = document.getElementById('final-check-grid');
+        grid.innerHTML = State.teams.map(t => {
+          const checked = this.correctTeams.has(t.id);
+          const wager = this.wagers[t.id] || 0;
+          return `
+            <button onclick="FinalBattle.toggleCorrectTeam(${t.id})"
+              class="btn-pro rounded-2xl p-3 border-2 text-left transition-all
+              ${checked ? 'bg-emerald-900/75 border-emerald-400 text-white shadow-lg' : 'bg-arena-900 border-slate-700 text-slate-300 hover:border-gold-400/50'}">
+              <div class="flex items-center justify-between mb-1">
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-black text-white ${t.badgeBg}">第 ${t.id} 組</span>
+                <span class="text-lg">${checked ? '✅' : '⬜'}</span>
+              </div>
+              <div class="font-black text-sm truncate">${t.name}</div>
+              <div class="text-xs font-bold mt-1 ${checked ? 'text-emerald-300' : 'text-red-400'}">
+                押注 ${wager} 分 → ${checked ? `+${wager}` : `-${wager}`}
+              </div>
+            </button>
+          `;
+        }).join('');
+      },
+
+      toggleCorrectTeam(teamId) {
+        AudioEngine.playClick();
+        if (this.correctTeams.has(teamId)) this.correctTeams.delete(teamId);
+        else this.correctTeams.add(teamId);
+        this.renderCheckGrid();
+      },
+
+      markAllCorrect(flag) {
+        AudioEngine.playClick();
+        this.correctTeams.clear();
+        if (flag) State.teams.forEach(t => this.correctTeams.add(t.id));
+        this.renderCheckGrid();
+      },
+
+      // 結算成績並進入榮耀頒獎典禮（自動播放榮耀頒獎曲＋彩帶雨）
+      settleAndAward() {
+        State.teams.forEach(t => {
+          const wager = this.wagers[t.id] || 0;
+          if (this.correctTeams.has(t.id)) t.score += wager;
+          else t.score -= wager;
+        });
+
+        Arena.renderScoreboard();
+        document.getElementById('final-step-question').classList.add('hidden');
+        document.getElementById('final-step-podium').classList.remove('hidden');
+
+        const sorted = [...State.teams].sort((a, b) => b.score - a.score || a.id - b.id);
+        const [top1, top2, top3] = sorted;
+
+        document.getElementById('podium-top3').innerHTML = `
+          <!-- 亞軍 -->
+          <div class="flex flex-col items-center">
+            <div class="text-4xl mb-1">🥈</div>
+            <div class="font-black text-sm sm:text-lg text-slate-100 truncate max-w-full">第${top2.id}組 ${top2.name}</div>
+            <div class="font-display font-black text-xl sm:text-2xl text-slate-300 mb-2">${top2.score} 分</div>
+            <div class="w-full h-24 sm:h-28 rounded-t-2xl bg-gradient-to-b from-slate-300 to-slate-500 text-arena-950 font-black text-3xl flex items-center justify-center shadow-xl">2</div>
+          </div>
+
+          <!-- 冠軍 -->
+          <div class="flex flex-col items-center">
+            <div class="text-5xl sm:text-6xl mb-1 animate-bounce">👑</div>
+            <div class="font-black text-base sm:text-xl text-gold-300 truncate max-w-full">第${top1.id}組 ${top1.name}</div>
+            <div class="font-display font-black text-2xl sm:text-4xl text-gold-gradient mb-2">${top1.score} 分</div>
+            <div class="w-full h-32 sm:h-40 rounded-t-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-amber-600 text-arena-950 font-black text-4xl sm:text-5xl flex items-center justify-center shadow-2xl border-t-2 border-white/80">1</div>
+          </div>
+
+          <!-- 季軍 -->
+          <div class="flex flex-col items-center">
+            <div class="text-4xl mb-1">🥉</div>
+            <div class="font-black text-sm sm:text-lg text-orange-200 truncate max-w-full">第${top3.id}組 ${top3.name}</div>
+            <div class="font-display font-black text-xl sm:text-2xl text-court-400 mb-2">${top3.score} 分</div>
+            <div class="w-full h-20 sm:h-24 rounded-t-2xl bg-gradient-to-b from-orange-400 to-amber-800 text-white font-black text-3xl flex items-center justify-center shadow-xl">3</div>
+          </div>
+        `;
+
+        document.getElementById('podium-full-list').innerHTML = sorted.map((t, idx) => {
+          const rank = idx + 1;
+          const title = rank === 1 ? '👑 傳奇冠軍' : rank === 2 ? '🥈 銀牌巨星' : rank === 3 ? '🥉 銅牌強豪' : '⭐ 潛力戰隊';
+          return `
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl ${rank <= 3 ? 'bg-gold-500/15 border border-gold-400/45' : 'bg-arena-900 border border-slate-800'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-display font-black text-base w-6 text-center ${rank === 1 ? 'text-gold-300' : 'text-slate-400'}">#${rank}</span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-black text-white ${t.badgeBg} shrink-0">第${t.id}組</span>
+                <span class="font-black text-sm sm:text-base text-white truncate">${t.name}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="hidden sm:inline text-xs font-bold text-slate-300">${title}</span>
+                <span class="font-display font-black text-lg text-gold-300">${t.score}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        AudioEngine.setMusicMode('victory');
+        AudioEngine.playFanfare();
+        Confetti.burst(160);
+        setTimeout(() => Confetti.burst(110), 650);
+      },
+
+      close() {
+        AudioEngine.playClick();
+        this.stopTimer();
+        document.getElementById('modal-final').classList.add('hidden');
+        AudioEngine.setMusicMode('lobby');
+      }
+    };
+
+    /* ============================================================================
+       8. 初始化啟動
+       ============================================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      App.init();
+      document.getElementById('rename-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') Arena.saveTeamName();
+      });
+    });
+  </script>
+</body>
+</html>
